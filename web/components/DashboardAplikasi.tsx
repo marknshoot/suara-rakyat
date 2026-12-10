@@ -119,6 +119,40 @@ export default function DashboardAplikasi({ data, trend }: { data: DataAplikasi;
           <Stat k="Positif" v={pct(app.porsi.positive)} s={`${nf.format(Math.round(app.ulasan * app.porsi.positive))} ulasan`} dot={CLASS_HEX.positive} />
         </div>
 
+        <div className="mt-6 grid gap-4 lg:grid-cols-2">
+          <Daftar
+            judul="Paling sering dikeluhkan"
+            ket="Kata yang jauh lebih sering muncul di ulasan negatif daripada di ulasan positif aplikasi ini."
+            isi={app.keluhan}
+            label="negative"
+            kosong={`Ulasan negatif ${app.nama} terlalu sedikit untuk dirangkum.`}
+          />
+          <Daftar
+            judul="Paling sering dipuji"
+            ket="Kata yang jauh lebih sering muncul di ulasan positif daripada di ulasan negatif aplikasi ini."
+            isi={app.pujian}
+            label="positive"
+            kosong={`Ulasan positif ${app.nama} terlalu sedikit untuk dirangkum.`}
+          />
+        </div>
+
+        {app.contoh.length > 0 && (
+          <div className="mt-6">
+            <p className="kicker kicker-garis text-abu">Contoh ulasan asli</p>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {app.contoh.map((c) => (
+                <li key={c.teks} className="rounded-xl border-2 border-aspal/15 bg-white p-4">
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold" style={{ color: CLASS_HEX[c.label] }}>
+                    <span className="h-2.5 w-2.5 rounded-full" style={{ background: CLASS_HEX[c.label] }} aria-hidden />
+                    {LABEL_ID[c.label]} · {c.bintang} bintang
+                  </span>
+                  <p className="marker mt-2 text-lg leading-snug text-aspal">&ldquo;{c.teks}&rdquo;</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {trend?.apps[app.id] && (
           <div className="mt-8">
             <p className="kicker kicker-garis text-abu">Naik turunnya keluhan per tiga bulan</p>
@@ -143,6 +177,32 @@ function Stat({ k, v, s, dot }: { k: string; v: string; s: string; dot?: string 
         <span className="angka">{v}</span>
       </p>
       <p className="mt-1 text-xs text-abu">{s}</p>
+    </div>
+  );
+}
+
+function Daftar({ judul, ket, isi, label, kosong }: { judul: string; ket: string; isi: Istilah[]; label: Label; kosong: string }) {
+  const puncak = Math.max(...isi.map((x) => x.porsi), 1e-9);
+  return (
+    <div className="poster rounded-xl border-2 border-aspal bg-white p-5">
+      <p className="kicker kicker-garis text-abu">{judul}</p>
+      <p className="mt-2 text-xs text-abu">{ket}</p>
+      {isi.length < 3 ? (
+        <p className="mt-4 text-sm text-abu">{kosong}</p>
+      ) : (
+        <ol className="mt-4 space-y-2">
+          {isi.map((w, i) => (
+            <li key={w.teks} className="grid grid-cols-[1.5rem_1fr_auto] items-center gap-2 text-sm">
+              <span className="font-mono text-xs text-abu">{i + 1}</span>
+              <span className="relative">
+                <span className="absolute inset-y-0 left-0 rounded-sm opacity-15" style={{ width: `${((w.porsi / puncak) * 100).toFixed(1)}%`, background: CLASS_HEX[label] }} aria-hidden />
+                <span className="relative px-1.5 font-semibold">{w.teks}</span>
+              </span>
+              <span className="text-right font-mono text-xs text-abu">{nf.format(w.ulasan)} ulasan</span>
+            </li>
+          ))}
+        </ol>
+      )}
     </div>
   );
 }
