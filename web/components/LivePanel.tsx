@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CAP_REVIEWS } from "@/lib/cap";
+import { CAP_REVIEWS, PAGE_REVIEWS } from "@/lib/cap";
 import { downloadCsv } from "@/lib/download";
 import { LABEL_ID, LABELS, nf, pct, type Label } from "@/lib/fmt";
 
@@ -98,7 +98,7 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
         Ambil ulasan langsung dari Google Play.
       </h2>
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-aspal-2">
-        Pilih aplikasi dan rentang tanggal. Setiap pengambilan berhenti di {nf.format(CAP_REVIEWS)} ulasan, diambil dua ratus per permintaan supaya
+        Pilih aplikasi dan rentang tanggal. Setiap pengambilan berhenti di {nf.format(CAP_REVIEWS)} ulasan, diambil {PAGE_REVIEWS} per permintaan supaya
         tetap ringan. Teks yang memuat surel atau angka panjang disamarkan sebelum ditampilkan.
       </p>
 
