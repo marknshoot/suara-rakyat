@@ -30,6 +30,7 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
   const [jalan, setJalan] = useState(false);
   const [ulasan, setUlasan] = useState<Ulasan[]>([]);
   const [pesan, setPesan] = useState("");
+  const [mentok, setMentok] = useState(false);
   const [halaman, setHalaman] = useState(0);
 
   const dipakai = manual.trim() ? manual.trim() : paket;
@@ -42,6 +43,7 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
     setJalan(true);
     setUlasan([]);
     setPesan("");
+    setMentok(false);
     setHalaman(0);
 
     let token: string | null = null;
@@ -73,7 +75,10 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
       setUlasan(kumpulan);
       setHalaman(langkah);
 
-      if (kumpulan.length >= CAP_REVIEWS) break;
+      if (kumpulan.length >= CAP_REVIEWS) {
+        setMentok(true);
+        break;
+      }
       if (!token) break;
     }
 
@@ -94,7 +99,7 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
       </h2>
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-aspal-2">
         Pilih aplikasi dan rentang tanggal. Setiap pengambilan berhenti di {nf.format(CAP_REVIEWS)} ulasan, diambil dua ratus per permintaan supaya
-        tetap ringan.
+        tetap ringan. Teks yang memuat surel atau angka panjang disamarkan sebelum ditampilkan.
       </p>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-4">
@@ -143,6 +148,11 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
         {!jalan && jumlah > 0 && <span className="text-sm text-aspal-2">{nf.format(jumlah)} ulasan pada rentang ini</span>}
       </div>
 
+      {mentok && (
+        <p className="mt-4 rounded-sm border border-merah px-3 py-2 text-sm text-merah">
+          Berhenti di batas {nf.format(CAP_REVIEWS)} ulasan. Persempit rentang tanggal untuk melihat semuanya.
+        </p>
+      )}
       {pesan && <p className="mt-4 rounded-sm border border-garis px-3 py-2 text-sm">{pesan}</p>}
 
       {jumlah > 0 && (
