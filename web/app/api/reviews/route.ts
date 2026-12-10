@@ -1,5 +1,6 @@
 import { CAP_REVIEWS } from "@/lib/cap";
 import { fetchPage } from "@/lib/gplay";
+import { maskPersonal } from "@/lib/mask";
 import { predict } from "@/lib/model";
 import { inRange, olderThan, unscored } from "@/lib/reviews";
 
@@ -40,7 +41,7 @@ export async function POST(request: Request) {
       id: r.id,
       at: r.at,
       score: r.score,
-      content: r.content,
+      content: maskPersonal(r.content),
       label: p && !p.empty ? p.label : null,
       confidence: p && !p.empty ? Math.max(p.probs.negative, p.probs.neutral, p.probs.positive) : null,
     };
