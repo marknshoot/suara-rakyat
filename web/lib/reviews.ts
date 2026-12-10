@@ -1,7 +1,11 @@
+import { wibDate } from "@/lib/wib";
+
 export type RawReview = { id: string; at: string; score: number; content: string };
 
+/** Tanggal WIB sebuah ulasan. Cap waktu Google Play berupa UTC, jadi tidak cukup dipotong 10 huruf. */
 export function dayOf(at: string) {
-  return at.slice(0, 10);
+  const t = Date.parse(at);
+  return Number.isNaN(t) ? "" : wibDate(t);
 }
 
 export function inRange(at: string, start: string, end: string) {

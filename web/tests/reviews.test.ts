@@ -4,18 +4,22 @@ import { dayOf, inRange, olderThan, unscored } from "../lib/reviews.ts";
 import { CAP_REVIEWS, capReached, capRemaining } from "../lib/cap.ts";
 import { maskPersonal } from "../lib/mask.ts";
 
-test("hari diambil dari cap waktu", () => {
+test("hari diambil dari cap waktu dalam WIB", () => {
   assert.equal(dayOf("2026-11-14T11:46:21Z"), "2026-11-14");
+  // 18.30 UTC sudah 01.30 WIB keesokan harinya
+  assert.equal(dayOf("2026-11-14T18:30:00Z"), "2026-11-15");
 });
 
 test("rentang tanggal inklusif di kedua ujung", () => {
-  assert.equal(inRange("2026-11-01T10:00:00Z", "2026-11-01", "2026-11-07"), true);
-  assert.equal(inRange("2026-11-07T23:59:00Z", "2026-11-01", "2026-11-07"), true);
+  // 1 Nov 00.00 WIB dan 7 Nov 23.59 WIB
+  assert.equal(inRange("2026-10-31T17:00:00Z", "2026-11-01", "2026-11-07"), true);
+  assert.equal(inRange("2026-11-07T16:59:00Z", "2026-11-01", "2026-11-07"), true);
 });
 
 test("di luar rentang ditolak", () => {
-  assert.equal(inRange("2026-10-31T23:59:00Z", "2026-11-01", "2026-11-07"), false);
-  assert.equal(inRange("2026-11-08T00:00:00Z", "2026-11-01", "2026-11-07"), false);
+  // 31 Okt 23.59 WIB dan 8 Nov 00.00 WIB
+  assert.equal(inRange("2026-10-31T16:59:00Z", "2026-11-01", "2026-11-07"), false);
+  assert.equal(inRange("2026-11-07T17:00:00Z", "2026-11-01", "2026-11-07"), false);
 });
 
 test("cap waktu kosong tidak dianggap masuk rentang", () => {
