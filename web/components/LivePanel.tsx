@@ -23,14 +23,16 @@ const hari = (mundur: number) => {
 };
 
 export default function LivePanel({ apps }: { apps: Pilihan[] }) {
-  const dipakai = apps[0]?.paket ?? "";
-  const start = hari(7);
-  const end = hari(0);
+  const [paket, setPaket] = useState(apps[0]?.paket ?? "");
+  const [manual, setManual] = useState("");
+  const [start, setStart] = useState(hari(7));
+  const [end, setEnd] = useState(hari(0));
   const [jalan, setJalan] = useState(false);
   const [ulasan, setUlasan] = useState<Ulasan[]>([]);
   const [pesan, setPesan] = useState("");
   const [halaman, setHalaman] = useState(0);
 
+  const dipakai = manual.trim() ? manual.trim() : paket;
   const jumlah = ulasan.length;
   const hitung: Record<Label, number> = { negative: 0, neutral: 0, positive: 0 };
   for (const u of ulasan) if (u.label) hitung[u.label] += 1;
@@ -91,9 +93,39 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
         Ambil ulasan langsung dari Google Play.
       </h2>
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-aspal-2">
-        Mengambil ulasan tujuh hari terakhir aplikasi pertama di daftar. Setiap pengambilan berhenti di {nf.format(CAP_REVIEWS)} ulasan, diambil dua ratus per permintaan supaya
+        Pilih aplikasi dan rentang tanggal. Setiap pengambilan berhenti di {nf.format(CAP_REVIEWS)} ulasan, diambil dua ratus per permintaan supaya
         tetap ringan.
       </p>
+
+      <div className="mt-6 grid gap-3 sm:grid-cols-4">
+        <label className="text-sm">
+          <span className="block font-semibold">Aplikasi</span>
+          <select className="mt-1 w-full rounded-sm border border-garis bg-white px-2 py-2" value={paket} onChange={(e) => setPaket(e.target.value)}>
+            {apps.map((a) => (
+              <option key={a.id} value={a.paket}>
+                {a.nama}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="text-sm">
+          <span className="block font-semibold">Atau paket atau tautan</span>
+          <input
+            className="mt-1 w-full rounded-sm border border-garis bg-white px-2 py-2"
+            placeholder="com.contoh.app"
+            value={manual}
+            onChange={(e) => setManual(e.target.value)}
+          />
+        </label>
+        <label className="text-sm">
+          <span className="block font-semibold">Dari tanggal</span>
+          <input type="date" className="mt-1 w-full rounded-sm border border-garis bg-white px-2 py-2" value={start} onChange={(e) => setStart(e.target.value)} />
+        </label>
+        <label className="text-sm">
+          <span className="block font-semibold">Sampai tanggal</span>
+          <input type="date" className="mt-1 w-full rounded-sm border border-garis bg-white px-2 py-2" value={end} onChange={(e) => setEnd(e.target.value)} />
+        </label>
+      </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <button
