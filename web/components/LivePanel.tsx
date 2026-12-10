@@ -2,11 +2,12 @@
 
 import { useRef, useState } from "react";
 import LiveSummary from "@/components/LiveSummary";
+import LiveTrend from "@/components/LiveTrend";
 import { parseAppId } from "@/lib/appid";
 import { CAP_REVIEWS, PAGE_REVIEWS } from "@/lib/cap";
 import { downloadCsv } from "@/lib/download";
 import { LABEL_ID, nf } from "@/lib/fmt";
-import { addPage, csvRows, type LiveReview } from "@/lib/live";
+import { addPage, csvRows, isWeekly, trend, type LiveReview } from "@/lib/live";
 import { addDays, fmtDate, todayWib, wibDateTime } from "@/lib/wib";
 
 type Pilihan = { id: string; nama: string; paket: string };
@@ -219,6 +220,14 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
       {jumlah > 0 && (
         <>
           <LiveSummary items={ulasan} />
+          {!jalan && trend(ulasan).length > 0 && (
+            <div className="mt-8">
+              <p className="kicker kicker-garis text-abu">Naik turunnya nada {isWeekly(ulasan) ? "per minggu" : "per hari"}</p>
+              <div className="poster mt-4 rounded-xl border-2 border-aspal bg-white p-4 sm:p-6">
+                <LiveTrend rows={trend(ulasan, rentang.start, rentang.end)} weekly={isWeekly(ulasan)} filename={`${berkas}_tren`} />
+              </div>
+            </div>
+          )}
           <div className="mt-4 max-h-96 overflow-auto">
             <table className="w-full text-left text-sm">
               <thead className="sticky top-0 bg-white">
