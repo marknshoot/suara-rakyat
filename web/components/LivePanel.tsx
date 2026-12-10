@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
+import LiveList, { PER_LAYAR, type ListState } from "@/components/LiveList";
 import LiveSummary from "@/components/LiveSummary";
 import LiveTrend from "@/components/LiveTrend";
 import { parseAppId } from "@/lib/appid";
 import { CAP_REVIEWS, PAGE_REVIEWS } from "@/lib/cap";
 import { downloadCsv } from "@/lib/download";
-import { LABEL_ID, nf } from "@/lib/fmt";
+import { nf } from "@/lib/fmt";
 import { addPage, csvRows, isWeekly, trend, type LiveReview } from "@/lib/live";
 import { addDays, fmtDate, todayWib, wibDateTime } from "@/lib/wib";
 
@@ -37,6 +38,7 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
   const [mentok, setMentok] = useState(false);
   const [halaman, setHalaman] = useState(0);
   const kendali = useRef<AbortController | null>(null);
+  const [daftar, setDaftar] = useState<ListState>({ tone: null, urut: "terbaru", cari: "", tampil: PER_LAYAR });
 
   const dipakai = manual.trim() ? parseAppId(manual) : paket;
   const jumlah = ulasan.length;
@@ -54,6 +56,7 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
     setPesan("");
     setMentok(false);
     setHalaman(0);
+    setDaftar({ tone: null, urut: "terbaru", cari: "", tampil: PER_LAYAR });
     setRentang({ start, end });
     const ctrl = new AbortController();
     kendali.current = ctrl;
@@ -228,29 +231,7 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
               </div>
             </div>
           )}
-          <div className="mt-4 max-h-96 overflow-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="sticky top-0 bg-white">
-                <tr>
-                  <th className="py-2">Tanggal</th>
-                  <th>Bintang</th>
-                  <th>Nada</th>
-                  <th>Ulasan</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ulasan.slice(0, 200).map((u) => (
-                  <tr key={u.id} className="border-t border-garis align-top">
-                    <td className="py-2 pr-2 whitespace-nowrap">{wibDateTime(Date.parse(u.at)).slice(0, 10)}</td>
-                    <td className="pr-2">{u.score}</td>
-                    <td className="pr-2">{u.label ? LABEL_ID[u.label] : "tidak terbaca"}</td>
-                    <td className="py-2">{u.content.slice(0, 180)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {jumlah > 200 && <p className="mt-2 text-xs text-abu">Menampilkan 200 ulasan pertama. Seluruhnya ada di CSV.</p>}
+          {!jalan && <LiveList items={ulasan} state={daftar} onChange={setDaftar} />}
         </>
       )}
     </section>
