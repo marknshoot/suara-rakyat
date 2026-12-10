@@ -1,6 +1,6 @@
 # Dokumen dan diagram
 
-Direktori ini menyimpan tujuh dokumen projek, delapan gambar, dan berkas indeks ini.
+Direktori ini menyimpan sembilan dokumen projek, delapan gambar, dan berkas indeks ini.
 
 ## Dokumen
 
@@ -13,6 +13,8 @@ Direktori ini menyimpan tujuh dokumen projek, delapan gambar, dan berkas indeks 
 | `evaluation.md` | Protokol evaluasi: metrik, pembagian data, bias dan temperature, bootstrap, tiga kelas reproduksibilitas, peta notebook, dan bukti di `reports/` |
 | `deploy.md` | Cara menyebarkan aplikasi ke Vercel dan asumsi yang harus tetap berlaku |
 | `expert_interview_guide.md` | Instrumen wawancara pakar: siapa yang diwawancarai, persiapan, dan daftar pertanyaan |
+| `usability_test.md` | Instrumen uji pakai untuk NFR-06: empat tugas T1 sampai T4, lembar pengamat, penilaian aturan emas oleh peserta, dan rekap |
+| `golden_rules.md` | Evaluasi antarmuka oleh tim pengembang dengan delapan aturan emas: penerapan, bukti skenario black-box, celah, dan lembar nilai tiap anggota |
 
 ## Diagram
 
