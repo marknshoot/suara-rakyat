@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { parseAppId } from "@/lib/appid";
 import { CAP_REVIEWS, PAGE_REVIEWS } from "@/lib/cap";
 import { downloadCsv } from "@/lib/download";
@@ -34,6 +34,7 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
   const [pesan, setPesan] = useState("");
   const [mentok, setMentok] = useState(false);
   const [halaman, setHalaman] = useState(0);
+  const kendali = useRef<AbortController | null>(null);
 
   const dipakai = manual.trim() ? parseAppId(manual) : paket;
   const jumlah = ulasan.length;
@@ -53,6 +54,8 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
     setMentok(false);
     setHalaman(0);
     setRentang({ start, end });
+    const ctrl = new AbortController();
+    kendali.current = ctrl;
 
     let token: string | null = null;
     let kumpulan: LiveReview[] = [];
@@ -62,6 +65,7 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ appId: dipakai, start, end, token }),
+          signal: ctrl.signal,
         });
         const isi = await bacaBalasan(res);
         if (!res.ok) {
@@ -81,7 +85,7 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
         if (!token) break;
       }
     } catch {
-      setPesan("Sambungan terputus. Coba lagi.");
+      setPesan(ctrl.signal.aborted ? "Pengambilan dibatalkan. Ulasan yang sudah terkumpul tetap ditampilkan." : "Sambungan terputus. Coba lagi.");
     } finally {
       // apa pun yang terjadi di atas, tombol harus bisa dipakai lagi
       setJalan(false);
@@ -159,6 +163,16 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
         >
           {jalan ? "Mengambil..." : "Ambil ulasan"}
         </button>
+        {jalan && (
+          <button
+            type="button"
+            data-testid="tombol-batal"
+            onClick={() => kendali.current?.abort()}
+            className="rounded-sm border border-merah px-4 py-2 text-sm font-semibold text-merah"
+          >
+            Batalkan
+          </button>
+        )}
         <button
           type="button"
           data-testid="tombol-unduh"
@@ -185,7 +199,7 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
         </p>
       )}
 
-      {info && !jalan && (
+      {info && !jalan && (jumlah > 0 || !pesan) && (
         <div className="mt-8" data-testid="hasil">
           <p className="kicker text-abu">Hasil</p>
           <h3 className="display mt-1 text-3xl sm:text-4xl" data-testid="judul-aplikasi">
