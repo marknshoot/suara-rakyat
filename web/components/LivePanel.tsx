@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import LiveList, { PER_LAYAR, type ListState } from "@/components/LiveList";
 import LiveSummary from "@/components/LiveSummary";
 import LiveTrend from "@/components/LiveTrend";
+import LiveWords from "@/components/LiveWords";
 import { parseAppId } from "@/lib/appid";
 import { CAP_REVIEWS, PAGE_REVIEWS } from "@/lib/cap";
 import { downloadCsv } from "@/lib/download";
@@ -230,6 +231,15 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
                 <LiveTrend rows={trend(ulasan, rentang.start, rentang.end)} weekly={isWeekly(ulasan)} filename={`${berkas}_tren`} />
               </div>
             </div>
+          )}
+          {!jalan && (
+            <LiveWords
+              items={ulasan}
+              onPick={(tone, kata) => {
+                setDaftar({ tone, urut: "terbaru", cari: kata, tampil: PER_LAYAR });
+                document.getElementById("daftar-ulasan")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+            />
           )}
           {!jalan && <LiveList items={ulasan} state={daftar} onChange={setDaftar} />}
         </>
