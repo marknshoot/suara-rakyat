@@ -6,6 +6,7 @@ import { clientIp, limited, tooMany } from "@/lib/ratelimit";
 import { predict } from "@/lib/model";
 import { inRange, olderThan, unscored } from "@/lib/reviews";
 import { isValidDate } from "@/lib/wib";
+import { pushWords } from "@/lib/words";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -61,8 +62,11 @@ export async function POST(request: Request) {
       at: r.at,
       score: r.score,
       content: maskPersonal(r.content),
+      thumbsUp: r.thumbsUp ?? 0,
+      replied: r.replied ?? false,
       label: p && !p.empty ? p.label : null,
       confidence: p && !p.empty ? Math.max(p.probs.negative, p.probs.neutral, p.probs.positive) : null,
+      words: p && !p.empty ? pushWords(p.tokens) : [],
     };
   });
 

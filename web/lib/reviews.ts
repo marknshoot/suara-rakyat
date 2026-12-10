@@ -1,6 +1,6 @@
 import { wibDate } from "@/lib/wib";
 
-export type RawReview = { id: string; at: string; score: number; content: string };
+export type RawReview = { id: string; at: string; score: number; content: string; thumbsUp?: number; replied?: boolean };
 
 /** Tanggal WIB sebuah ulasan. Cap waktu Google Play berupa UTC, jadi tidak cukup dipotong 10 huruf. */
 export function dayOf(at: string) {

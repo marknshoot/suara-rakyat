@@ -1,7 +1,8 @@
 import * as scraperModule from "google-play-scraper";
 import type { RawReview } from "@/lib/reviews";
 
-type Payload = { id?: string; date?: string; score?: number; text?: string };
+// nama dan foto pengulas sengaja tidak dibaca
+type Payload = { id?: string; date?: string; score?: number; text?: string; thumbsUp?: number; replyText?: string | null };
 type Hasil = { data?: Payload[]; nextPaginationToken?: string | null };
 type Scraper = {
   reviews(opts: { appId: string; sort: number; country: string; lang: string; paginate: boolean; nextPaginationToken?: string }): Promise<Hasil>;
@@ -45,6 +46,13 @@ export async function fetchPage(appId: string, token: string | null): Promise<Pa
     ...(token ? { nextPaginationToken: token } : {}),
   });
   const data = result.data ?? [];
-  const reviews = data.map((r) => ({ id: r.id ?? "", at: r.date ?? "", score: Number(r.score ?? 0), content: r.text ?? "" }));
+  const reviews = data.map((r) => ({
+    id: r.id ?? "",
+    at: r.date ?? "",
+    score: Number(r.score ?? 0),
+    content: r.text ?? "",
+    thumbsUp: Number(r.thumbsUp ?? 0),
+    replied: Boolean(r.replyText),
+  }));
   return { reviews, nextToken: result.nextPaginationToken ?? null };
 }
