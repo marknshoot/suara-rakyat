@@ -1,0 +1,50 @@
+import { CAP_REVIEWS } from "@/lib/cap";
+import { fetchPage } from "@/lib/gplay";
+import { predict } from "@/lib/model";
+import { inRange, olderThan, unscored } from "@/lib/reviews";
+
+export const runtime = "nodejs";
+export const maxDuration = 30;
+
+type Body = { appId?: unknown; start?: unknown; end?: unknown; token?: unknown };
+
+export async function POST(request: Request) {
+  let body: Body = {};
+  try {
+    body = (await request.json()) as Body;
+  } catch {
+    return Response.json({ error: "Format permintaan tidak terbaca." }, { status: 400 });
+  }
+
+  const appId = typeof body.appId === "string" ? body.appId.trim() : "";
+  const start = typeof body.start === "string" ? body.start : "";
+  const end = typeof body.end === "string" ? body.end : "";
+  const token = typeof body.token === "string" && body.token ? body.token : null;
+
+  if (!appId) return Response.json({ error: "Paket aplikasi belum dipilih." }, { status: 400 });
+  if (start && end && start > end) return Response.json({ error: "Tanggal mulai tidak boleh setelah tanggal akhir." }, { status: 400 });
+
+  let page;
+  try {
+    page = await fetchPage(appId, token);
+  } catch {
+    return Response.json({ error: "Google Play tidak menjawab. Coba lagi sebentar lagi." }, { status: 502 });
+  }
+
+  const inWindow = page.reviews.filter((r) => inRange(r.at, start, end));
+  const reachedOlder = page.reviews.some((r) => olderThan(r.at, start));
+
+  const reviews = inWindow.map((r) => {
+    const p = unscored(r.content) ? null : predict(r.content);
+    return {
+      id: r.id,
+      at: r.at,
+      score: r.score,
+      content: r.content,
+      label: p && !p.empty ? p.label : null,
+      confidence: p && !p.empty ? Math.max(p.probs.negative, p.probs.neutral, p.probs.positive) : null,
+    };
+  });
+
+  return Response.json({ reviews, nextToken: reachedOlder ? null : page.nextToken, cap: CAP_REVIEWS });
+}

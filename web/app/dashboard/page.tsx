@@ -3,6 +3,7 @@ import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import DashboardAplikasi, { type DataAplikasi } from "@/components/DashboardAplikasi";
+import LivePanel from "@/components/LivePanel";
 import SiteHeader, { SiteFooter } from "@/components/SiteHeader";
 import type { TrendData } from "@/components/TrendChart";
 import { nf } from "@/lib/fmt";
@@ -46,6 +47,9 @@ export default function Dashboard() {
           </div>
           <div className="mt-12">
             <DashboardAplikasi data={data} trend={trend} />
+          </div>
+          <div className="mt-14">
+            <LivePanel apps={data.apps.map((a) => ({ id: a.id, nama: a.nama, paket: a.paket }))} />
           </div>
           <p className="mt-12 max-w-3xl text-xs text-abu">
             Sumber: dataset IGAR v3 (Isnan dan Pardamean, 2025), lisensi CC BY 4.0. Daftar keluhan dan pujian dipilih otomatis dengan membandingkan
