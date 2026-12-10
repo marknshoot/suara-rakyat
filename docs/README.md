@@ -1,6 +1,6 @@
 # Dokumen dan diagram
 
-Direktori ini menyimpan empat dokumen projek, enam gambar, dan berkas indeks ini.
+Direktori ini menyimpan tujuh dokumen projek, delapan gambar, dan berkas indeks ini.
 
 ## Dokumen
 
@@ -11,6 +11,8 @@ Direktori ini menyimpan empat dokumen projek, enam gambar, dan berkas indeks ini
 | `design.md` | Rancangan modul web, kontrak direktori `web/model/`, alasan batas 1.000 ulasan, pesan galat, dan satu kali pemantauan dari awal sampai akhir |
 | `textnorm.md` | Aturan praproses teks yang wajib sama di Python dan TypeScript, beserta cara membuktikannya |
 | `evaluation.md` | Protokol evaluasi: metrik, pembagian data, bias dan temperature, bootstrap, tiga kelas reproduksibilitas, peta notebook, dan bukti di `reports/` |
+| `deploy.md` | Cara menyebarkan aplikasi ke Vercel dan asumsi yang harus tetap berlaku |
+| `expert_interview_guide.md` | Instrumen wawancara pakar: siapa yang diwawancarai, persiapan, dan daftar pertanyaan |
 
 ## Diagram
 
@@ -26,3 +28,14 @@ bisa ditempel di laporan mana pun tanpa mengubah gaya. Setiap gambar tersedia se
 | `diagrams/research_framework.svg` dan `.png` | Kerangka penelitian dari identifikasi masalah sampai simpulan, dengan lingkar balik kalau hasil evaluasi belum cukup |
 | `diagrams/preprocessing_flow.svg` dan `.png` | Sebelas langkah dari teks mentah sampai label |
 | `diagrams/waterfall.svg` dan `.png` | Enam tahap Waterfall dan umpan balik dari pemeliharaan ke analisis kebutuhan |
+| `diagrams/class_server.svg` dan `.png` | Class diagram sisi server: tiga route API, modul `lib/` yang dipanggilnya, dan bentuk datanya (`AppInfo`, `Page`, `RawReview`, `Prediction`) |
+| `diagrams/class_browser.svg` dan `.png` | Class diagram sisi peramban: `LivePanel` dengan empat tampilan ulasan langsung, `live.ts`, serta `Analyzer` dan `BatchAnalyzer` |
+
+Kode Suara Rakyat ditulis sebagai fungsi per modul, bukan kelas. Karena itu kedua class diagram
+memakai stereotype: `«route»` untuk route API, `«utility»` untuk modul berisi fungsi, `«component»`
+untuk komponen React, dan `«type»` untuk bentuk data. Satu-satunya kelas sungguhan adalah
+`AppNotFound`, turunan `Error`. Setiap anggota dan panah sesuai dengan `export` dan `import` di
+`web/`. Supaya gambar tetap terbaca, beberapa ketergantungan kecil tidak digambar: `fmt.ts` dan
+`useWidth.ts` yang dipakai hampir semua komponen, `ChartTools.tsx`, pemakaian `wib.ts` oleh
+`LiveTrend` dan `LiveList`, pemakaian `cap.ts` dan `wib.ts` oleh `live.ts`, serta panggilan
+`Analyzer` ke `/api/predict` dan `BatchAnalyzer` ke `/api/predict-batch`.
