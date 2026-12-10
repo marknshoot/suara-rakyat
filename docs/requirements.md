@@ -40,10 +40,10 @@ pengambilan ulasan dari Google Play, dan hanya itu yang berubah pada alur kerja 
 | FR-02 | Pengguna menentukan rentang tanggal mulai dan akhir | dua pemilih tanggal |
 | FR-03 | Aplikasi mengambil ulasan halaman per halaman dan berhenti pada 1.000 ulasan | rute `/api/reviews`, batas di `lib/cap.ts` |
 | FR-04 | Setiap ulasan dibaca nadanya oleh model yang sama dengan penelitian | `lib/model.ts`, uji paritas |
-| FR-05 | Aplikasi menampilkan porsi nada dan kesepakatan bintang | kartu ringkasan dashboard |
-| FR-06 | Aplikasi menampilkan tren nada harian dan mingguan | `TrendChart` |
-| FR-07 | Aplikasi menampilkan kata yang paling mendorong tiap nada | daftar kata penentu |
-| FR-08 | Pengguna menyaring dan mengurutkan daftar ulasan, lalu mengunduhnya sebagai CSV | tabel ulasan, tombol unduh |
+| FR-05 | Aplikasi menampilkan porsi nada dan kesepakatan bintang | kartu ringkasan dashboard, `LiveSummary` untuk ulasan terbaru |
+| FR-06 | Aplikasi menampilkan tren nada harian dan mingguan | `TrendChart` untuk data bawaan, `LiveTrend` untuk ulasan terbaru (WIB) |
+| FR-07 | Aplikasi menampilkan kata yang paling mendorong tiap nada | daftar kata penentu, `LiveWords` (klik kata untuk menyaring) |
+| FR-08 | Pengguna menyaring dan mengurutkan daftar ulasan, lalu mengunduhnya sebagai CSV | `LiveList` (saring nada, cari kata, urutkan), tombol unduh |
 | FR-09 | Data pribadi disamarkan dan ulasan yang tidak terbaca ditandai, bukan ditebak | `lib/mask.ts`, label kosong |
 
 ## 4. Kebutuhan nonfungsional

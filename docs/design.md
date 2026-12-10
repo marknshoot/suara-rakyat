@@ -13,7 +13,11 @@ benar. Rancangan di bawah menjelaskan bagian produk, lalu bagian yang menghubung
 | `web/lib/model.ts` | Membaca `web/model/`, menormalkan teks, menghitung peluang tiga model | berkas `web/model/` |
 | `web/lib/gplay.ts` | Satu halaman ulasan dari Google Play, 150 per panggilan | pustaka `google-play-scraper` |
 | `web/lib/cap.ts` | Batas 1.000 ulasan dan ukuran halaman | - |
-| `web/lib/reviews.ts` | Saring rentang tanggal, tandai halaman yang sudah melewati batas | - |
+| `web/lib/reviews.ts` | Saring rentang tanggal WIB, tandai halaman yang sudah melewati batas | `web/lib/wib.ts` |
+| `web/lib/wib.ts` | Tanggal dan jam WIB (UTC+7), validasi `YYYY-MM-DD`, awal minggu | - |
+| `web/lib/appid.ts` | Ambil application ID dari tautan Play Store, tolak yang bukan nama paket | - |
+| `web/lib/words.ts` | Kata penentu satu ulasan, tanpa kata umum, paling banyak 12 | `web/lib/model.ts` |
+| `web/lib/live.ts` | Ringkasan ulasan live di peramban: porsi nada, kecocokan bintang, tren, kata, daftar, CSV | `web/lib/wib.ts` |
 | `web/lib/mask.ts` | Samarkan surel dan angka panjang | - |
 | `web/lib/download.ts` | Susun CSV dan picu unduhan di peramban | - |
 | `web/model/` | Tujuh berkas bobot dan kosakata, dipakai bersama Python dan TypeScript | - |
@@ -24,10 +28,12 @@ benar. Rancangan di bawah menjelaskan bagian produk, lalu bagian yang menghubung
 |---|---|---|
 | `POST /api/predict` | `{"text": "..."}` | label, peluang, kata penentu |
 | `POST /api/predict-batch` | `{"texts": ["...", ...]}` sampai 1.000 teks | hitungan nada, kata penentu, daftar hasil |
-| `POST /api/reviews` | `{"appId", "start", "end", "token"}` | satu halaman ulasan yang sudah dinilai, `nextToken`, `cap` |
+| `POST /api/reviews` | `{"appId", "start", "end", "token"}` | satu halaman ulasan yang sudah dinilai (nada, keyakinan, kata penentu, jumlah disukai, sudah dibalas), `nextToken`, `cap`, dan `app` (nama dan pengembang) di halaman pertama |
 
 Rute `predict-batch` membatasi badan permintaan 2,5 MB, 1.000 teks, dan 2.000 karakter per teks.
-Rute `reviews` selalu mengembalikan paling banyak 150 ulasan, apa pun rentang tanggalnya.
+Rute `reviews` selalu mengembalikan paling banyak 150 ulasan, apa pun rentang tanggalnya. Rute ini
+dibatasi 40 permintaan per menit per alamat IP (cukup untuk lima pencarian penuh), sama seperti dua
+rute lain yang sudah memakai `lib/ratelimit.ts`.
 
 ## 3. Mengapa batasnya 1.000 ulasan
 
@@ -79,9 +85,14 @@ pernah ia lihat saat dilatih, dan hasilnya salah tanpa memunculkan galat. Aturan
 | Keadaan | Pesan |
 |---|---|
 | Paket aplikasi kosong | Paket aplikasi belum dipilih. |
+| Application ID bukan nama paket | Isi application ID yang valid, misalnya com.bpjstku, atau tempel tautan Play Store-nya. |
+| Application ID tidak ada di Google Play | Application ID ... tidak ditemukan di Google Play Indonesia. Cek lagi ejaannya. |
+| Tanggal bukan `YYYY-MM-DD` | Tanggal harus berformat YYYY-MM-DD. |
 | Tanggal mulai setelah tanggal akhir | Tanggal mulai tidak boleh setelah tanggal akhir. |
 | Google Play tidak menjawab | Google Play tidak menjawab. Coba lagi sebentar lagi. |
 | Badan permintaan bukan JSON | Format permintaan tidak terbaca. |
+| Server membalas halaman galat, bukan JSON | Server membalas ... tanpa isi yang terbaca. Coba lagi sebentar lagi. |
+| Pengguna menekan Batalkan | Pengambilan dibatalkan. Ulasan yang sudah terkumpul tetap ditampilkan. |
 | Teks kosong pada satu ulasan | label kosong, bukan tebakan |
 
 Ulasan yang tidak memuat satu kata pun dikenali model mendapat label kosong dan ditampilkan sebagai
@@ -90,15 +101,18 @@ Ulasan yang tidak memuat satu kata pun dikenali model mendapat label kosong dan 
 ## 6. Satu kali pemantauan, dari awal sampai akhir
 
 1. Pengelola membuka dashboard dan memilih aplikasi, atau menempelkan tautan Play Store.
-2. Pengelola menentukan dua tanggal.
+2. Pengelola menentukan dua tanggal, atau menekan salah satu rentang cepat 7, 30, atau 90 hari.
 3. Peramban meminta halaman pertama ke `/api/reviews`.
-4. Server memanggil `fetchPage`, menerima 150 ulasan terbaru.
+4. Pada halaman pertama server memastikan aplikasinya ada (`fetchAppInfo`), lalu memanggil `fetchPage`
+   dan menerima 150 ulasan terbaru.
 5. Server menyaring ulasan yang di luar rentang, menilai nadanya dengan `predict`, menyamarkan teks,
    lalu membalas.
 6. Peramban menambahkan hasil ke daftar, memperbarui bilah kemajuan, dan meminta halaman berikutnya.
-7. Pengulangan berhenti karena `nextToken` habis, tanggal mulai terlewati, atau 1.000 ulasan tercapai.
-8. Halaman menghitung porsi nada dan menggambar tren dari data yang terkumpul.
-9. Pengelola menyaring, mengurutkan, atau mengunduh CSV.
+7. Pengulangan berhenti karena `nextToken` habis, tanggal mulai terlewati, tepat 1.000 ulasan tercapai,
+   atau pengelola menekan Batalkan.
+8. Halaman menghitung porsi nada, kecocokan dengan bintang, tren harian atau mingguan WIB, dan kata
+   penentu tiap nada dari data yang terkumpul (`lib/live.ts`).
+9. Pengelola mengklik kata penentu, menyaring per nada, mencari kata, mengurutkan, atau mengunduh CSV.
 10. Tidak ada yang disimpan di server: setelah balasan dikirim, ulasan itu tidak ada lagi di sana.
 
 ## 7. Hubungan dengan penelitian
