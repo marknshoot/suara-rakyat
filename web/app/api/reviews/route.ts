@@ -1,3 +1,4 @@
+import { isValidAppId, parseAppId } from "@/lib/appid";
 import { CAP_REVIEWS } from "@/lib/cap";
 import { fetchPage } from "@/lib/gplay";
 import { maskPersonal } from "@/lib/mask";
@@ -17,12 +18,13 @@ export async function POST(request: Request) {
     return Response.json({ error: "Format permintaan tidak terbaca." }, { status: 400 });
   }
 
-  const appId = typeof body.appId === "string" ? body.appId.trim() : "";
+  const appId = typeof body.appId === "string" ? parseAppId(body.appId) : "";
   const start = typeof body.start === "string" ? body.start : "";
   const end = typeof body.end === "string" ? body.end : "";
   const token = typeof body.token === "string" && body.token ? body.token : null;
 
   if (!appId) return Response.json({ error: "Paket aplikasi belum dipilih." }, { status: 400 });
+  if (!isValidAppId(appId)) return Response.json({ error: "Isi application ID yang valid, misalnya com.bpjstku, atau tempel tautan Play Store-nya." }, { status: 400 });
   if (start && end && start > end) return Response.json({ error: "Tanggal mulai tidak boleh setelah tanggal akhir." }, { status: 400 });
 
   let page;

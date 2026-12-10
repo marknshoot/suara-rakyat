@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { parseAppId } from "@/lib/appid";
 import { CAP_REVIEWS, PAGE_REVIEWS } from "@/lib/cap";
 import { downloadCsv } from "@/lib/download";
 import { LABEL_ID, LABELS, nf, pct, type Label } from "@/lib/fmt";
@@ -33,7 +34,7 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
   const [mentok, setMentok] = useState(false);
   const [halaman, setHalaman] = useState(0);
 
-  const dipakai = manual.trim() ? manual.trim() : paket;
+  const dipakai = manual.trim() ? parseAppId(manual) : paket;
   const jumlah = ulasan.length;
   const hitung: Record<Label, number> = { negative: 0, neutral: 0, positive: 0 };
   for (const u of ulasan) if (u.label) hitung[u.label] += 1;
@@ -117,7 +118,7 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
           <span className="block font-semibold">Atau paket atau tautan</span>
           <input
             className="mt-1 w-full rounded-sm border border-garis bg-white px-2 py-2"
-            placeholder="com.contoh.app"
+            placeholder="com.bpjstku atau tautan Play Store"
             value={manual}
             onChange={(e) => setManual(e.target.value)}
           />
