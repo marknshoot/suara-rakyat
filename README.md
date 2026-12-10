@@ -1,6 +1,6 @@
 # Suara Rakyat
 
-papan keluhan untuk aplikasi layanan publik. Pengelola memilih aplikasi, lalu mendapat ringkasan
+Papan keluhan untuk aplikasi layanan publik. Pengelola memilih aplikasi, lalu mendapat ringkasan
 nada, tren keluhan harian dan mingguan, kata yang paling sering dikeluhkan, dan daftar ulasan yang
 bisa disaring serta diunduh sebagai CSV.
 
