@@ -1,11 +1,12 @@
 "use client";
 
 import { useRef, useState } from "react";
+import LiveSummary from "@/components/LiveSummary";
 import { parseAppId } from "@/lib/appid";
 import { CAP_REVIEWS, PAGE_REVIEWS } from "@/lib/cap";
 import { downloadCsv } from "@/lib/download";
-import { LABEL_ID, LABELS, nf, pct } from "@/lib/fmt";
-import { addPage, countTones, csvRows, type LiveReview } from "@/lib/live";
+import { LABEL_ID, nf } from "@/lib/fmt";
+import { addPage, csvRows, type LiveReview } from "@/lib/live";
 import { addDays, fmtDate, todayWib, wibDateTime } from "@/lib/wib";
 
 type Pilihan = { id: string; nama: string; paket: string };
@@ -38,7 +39,6 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
 
   const dipakai = manual.trim() ? parseAppId(manual) : paket;
   const jumlah = ulasan.length;
-  const hitung = countTones(ulasan);
   const berkas = `suara-rakyat_${info?.id ?? dipakai}_${rentang.start}_${rentang.end}`;
 
   async function ambil() {
@@ -218,13 +218,7 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
 
       {jumlah > 0 && (
         <>
-          <div className="mt-6 flex flex-wrap gap-4 text-sm">
-            {LABELS.map((l) => (
-              <span key={l}>
-                <strong>{LABEL_ID[l]}</strong> {hitung[l]} ({pct(jumlah ? hitung[l] / jumlah : 0)})
-              </span>
-            ))}
-          </div>
+          <LiveSummary items={ulasan} />
           <div className="mt-4 max-h-96 overflow-auto">
             <table className="w-full text-left text-sm">
               <thead className="sticky top-0 bg-white">
