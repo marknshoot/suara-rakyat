@@ -4,7 +4,10 @@ Papan keluhan untuk aplikasi layanan publik. Pengelola memilih aplikasi dan rent
 mendapat ringkasan nada, tren keluhan harian dan mingguan, kata yang paling sering dikeluhkan, dan
 daftar ulasan yang bisa disaring serta diunduh sebagai CSV.
 
-Aplikasi versi 1: https://suara-rakyat-xi.vercel.app
+Aplikasi versi 2: `[?]`, tautan Vercel baru dari repositori ini (cara menyambungkannya di `docs/deploy.md`).
+
+Prototipe sebelum projek ini dimulai ulang masih hidup di https://suara-rakyat-xi.vercel.app. Kodenya ada di
+repositori `ne-he/suara-rakyat-v5`, bukan di sini, jadi tautan itu tidak menunjukkan versi 1 maupun versi 2.
 
 ## Dua versi
 
