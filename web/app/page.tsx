@@ -3,13 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Link from "next/link";
 import Analyzer from "@/components/Analyzer";
-type DataAplikasi = {
-  ulasan: number;
-  mulai: string;
-  akhir: string;
-  porsi: Record<"negative" | "neutral" | "positive", number>;
-  apps: { id: string; nama: string; ulasan: number; porsi: Record<"negative" | "neutral" | "positive", number> }[];
-};
+import type { DataAplikasi } from "@/components/DashboardAplikasi";
 import PosterFx from "@/components/PosterFx";
 import { SiteFooter } from "@/components/SiteHeader";
 import SuaraTicker, { type TickerItem } from "@/components/SuaraTicker";
