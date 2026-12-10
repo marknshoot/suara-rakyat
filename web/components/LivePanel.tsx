@@ -158,6 +158,29 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
         </label>
       </div>
 
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+        <span className="text-abu">Rentang cepat</span>
+        {[7, 30, 90].map((n) => {
+          const aktif = end === hariIni && start === addDays(hariIni, -(n - 1));
+          return (
+            <button
+              key={n}
+              type="button"
+              data-testid={`rentang-${n}`}
+              aria-pressed={aktif}
+              disabled={jalan}
+              onClick={() => {
+                setStart(addDays(hariIni, -(n - 1)));
+                setEnd(hariIni);
+              }}
+              className={`rounded-full border px-3 py-1 transition ${aktif ? "border-aspal bg-aspal text-putih" : "border-aspal/30 hover:border-aspal"}`}
+            >
+              {n} hari terakhir
+            </button>
+          );
+        })}
+      </div>
+
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <button
           type="button"
