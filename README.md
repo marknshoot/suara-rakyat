@@ -1,20 +1,21 @@
 # Suara Rakyat
 
-Papan keluhan untuk aplikasi layanan publik. Pengelola memilih aplikasi dan rentang tanggal, lalu
-mendapat ringkasan nada, tren keluhan harian dan mingguan, kata yang paling sering dikeluhkan, dan
-daftar ulasan yang bisa disaring serta diunduh sebagai CSV.
+Papan keluhan untuk aplikasi layanan publik. Pengelola memilih aplikasi, lalu mendapat ringkasan
+nada, tren keluhan harian dan mingguan, kata yang paling sering dikeluhkan, dan daftar ulasan yang
+bisa disaring serta diunduh sebagai CSV.
 
-Aplikasi versi 1: https://suara-rakyat-xi.vercel.app
+Aplikasi: https://suara-rakyat-xi.vercel.app
 
-## Dua versi
+## Isi
 
-| Versi | Isi | Batas |
-|---|---|---|
-| v1 | Dashboard atas ulasan contoh, pembaca satu teks, cek massal sampai 1.000 teks | Data berhenti pada contoh yang dibawa |
-| v2 | Semua di v1 ditambah pengambilan ulasan langsung dari Google Play untuk aplikasi dan rentang tanggal pilihan pengguna | Berhenti di 1.000 ulasan per pencarian karena batas fungsi serverless |
+| Halaman | Kegunaan |
+|---|---|
+| `/` | Membaca satu ulasan yang ditempel, lengkap dengan kata penentunya |
+| `/massal` | Membaca sampai 1.000 ulasan sekaligus, lalu menyaring dan mengunduh hasilnya |
+| `/dashboard` | Ringkasan enam aplikasi layanan publik dari ulasan contoh yang sudah tersimpan |
 
-Versi 2 lahir dari presentasi kelas: dosen meminta masukan berupa application ID dan rentang tanggal,
-dan seorang teman sekelas menunjukkan bahwa pemerintah tidak akan memasukkan ulasan satu per satu.
+Versi ini belum mengambil data sendiri: ulasannya berasal dari berkas contoh yang dibawa
+repositori, dan dari teks yang ditempel pengguna.
 
 ## Menjalankan
 
@@ -24,29 +25,13 @@ npm ci
 npm run dev          # http://localhost:3000
 ```
 
-Untuk versi produksi:
-
-```bash
-cd web
-npm run build
-npm start
-```
-
 ## Pemeriksaan
 
 ```bash
-# sisi Python: paritas model, tokenisasi, penyamaran
-python -m pytest -q          # 10 tes
-
-# sisi TypeScript: rentang tanggal, batas, penyamaran
-cd web && npm test           # 8 tes
-
-# paritas penuh tiga model atas 3.018 teks
-cd web && npm run parity
+python -m pytest -q          # paritas model, tokenisasi, penyamaran
+cd web && npm test           # rentang tanggal, batas, penyamaran
+cd web && npm run parity     # tiga model atas 3.018 teks
 ```
-
-Hasil paritas yang diharapkan: tidak ada label yang berbeda, selisih peluang terbesar di bawah
-`1e-6` untuk `svm`, `logreg`, dan `nb`.
 
 ## Susunan
 
@@ -63,24 +48,5 @@ test_data/      enam puluh kalimat uji
 
 ## Model
 
-Model bawaan adalah Linear SVM dengan TF-IDF kata 1-2 gram dan karakter 2-5 gram, dilatih pada
-361.287 teks unik dari dataset IGAR v3. Pada test set 36.227 ulasan, macro-F1 0,6678 dan akurasi
-0,8273. Logistic Regression dan Naive Bayes ikut diekspor sebagai pembanding dan diuji dengan berkas
-sampel yang sama.
-
-Bobot disimpan di `web/model/` dan dibaca oleh produk maupun oleh `model.py`, sehingga tidak ada dua
-salinan yang bisa berbeda. Rincian berkasnya ada di `docs/design.md` bagian 4.
-
-## Mengambil ulasan
-
-Google Play membalas 200 ulasan per permintaan. Peramban meminta halaman demi halaman, dan berhenti
-saat tanggal mulai terlewati atau saat 1.000 ulasan terkumpul. Tidak ada ulasan yang disimpan di
-server; setelah balasan dikirim, tidak ada catatan yang tertinggal.
-
-Surel dan deretan angka enam ke atas disamarkan sebelum ditampilkan. Ulasan yang tidak memuat satu
-kata pun dikenali model ditandai "tidak terbaca" dan tidak dipaksa mendapat nada.
-
-## Sumber data dan lisensi
-
-Dataset IGAR v3 (Isnan dan Pardamean, 2025), ulasan Google Play, lisensi CC BY 4.0. Data mentah tidak
-ikut repositori; lihat `dataset/` dan `docs/data_audit.md`.
+Linear SVM dengan TF-IDF kata 1-2 gram dan karakter 2-5 gram, dilatih pada 361.287 teks unik dari
+dataset IGAR v3. Pada test set 36.227 ulasan, macro-F1 0,6678 dan akurasi 0,8273.
