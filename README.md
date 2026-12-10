@@ -73,7 +73,7 @@ salinan yang bisa berbeda. Rincian berkasnya ada di `docs/design.md` bagian 4.
 
 ## Mengambil ulasan
 
-Google Play membalas 200 ulasan per permintaan. Peramban meminta halaman demi halaman, dan berhenti
+Google Play membalas 150 ulasan per permintaan. Peramban meminta halaman demi halaman, dan berhenti
 saat tanggal mulai terlewati atau saat 1.000 ulasan terkumpul. Tidak ada ulasan yang disimpan di
 server; setelah balasan dikirim, tidak ada catatan yang tertinggal.
 

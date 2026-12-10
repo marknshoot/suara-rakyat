@@ -51,7 +51,7 @@ pengambilan ulasan dari Google Play, dan hanya itu yang berubah pada alur kerja 
 | Kode | Kebutuhan | Cara diperiksa |
 |---|---|---|
 | NFR-01 | Tetap terbaca di lebar 390 px dan bisa dipakai tanpa mouse | uji tampilan pada lebar ponsel |
-| NFR-02 | Setiap permintaan ke server selesai di dalam batas fungsi serverless | satu halaman 200 ulasan per permintaan, diukur pada uji rute |
+| NFR-02 | Setiap permintaan ke server selesai di dalam batas fungsi serverless | satu halaman 150 ulasan per permintaan, diukur pada uji rute |
 | NFR-03 | Nada yang tampil identik dengan model penelitian | uji paritas 3.018 teks, selisih peluang di bawah 1e-6 |
 | NFR-04 | Berjalan tanpa biaya: hosting statis dan API publik | Vercel paket gratis, Google Play tanpa kunci API |
 | NFR-05 | Tidak menyimpan ulasan siapa pun di server | tidak ada basis data, tidak ada berkas catatan |

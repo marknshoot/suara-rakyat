@@ -11,7 +11,7 @@ benar. Rancangan di bawah menjelaskan bagian produk, lalu bagian yang menghubung
 | `web/app` | Halaman `/`, `/massal`, `/dashboard` dan tiga rute API | `web/lib`, `web/components` |
 | `web/components` | Analyser satu teks, analiser massal, dashboard, panel ulasan terbaru, grafik | `web/lib` |
 | `web/lib/model.ts` | Membaca `web/model/`, menormalkan teks, menghitung peluang tiga model | berkas `web/model/` |
-| `web/lib/gplay.ts` | Satu halaman ulasan dari Google Play, 200 per panggilan | pustaka `google-play-scraper` |
+| `web/lib/gplay.ts` | Satu halaman ulasan dari Google Play, 150 per panggilan | pustaka `google-play-scraper` |
 | `web/lib/cap.ts` | Batas 1.000 ulasan dan ukuran halaman | - |
 | `web/lib/reviews.ts` | Saring rentang tanggal, tandai halaman yang sudah melewati batas | - |
 | `web/lib/mask.ts` | Samarkan surel dan angka panjang | - |
@@ -27,21 +27,23 @@ benar. Rancangan di bawah menjelaskan bagian produk, lalu bagian yang menghubung
 | `POST /api/reviews` | `{"appId", "start", "end", "token"}` | satu halaman ulasan yang sudah dinilai, `nextToken`, `cap` |
 
 Rute `predict-batch` membatasi badan permintaan 2,5 MB, 1.000 teks, dan 2.000 karakter per teks.
-Rute `reviews` selalu mengembalikan paling banyak 200 ulasan, apa pun rentang tanggalnya.
+Rute `reviews` selalu mengembalikan paling banyak 150 ulasan, apa pun rentang tanggalnya.
 
 ## 3. Mengapa batasnya 1.000 ulasan
 
 Aplikasi ini berjalan sebagai fungsi serverless di Vercel, dan fungsi seperti itu punya batas waktu.
 Mengambil sepuluh ribu ulasan sekaligus akan melewatinya. Karena itu pengambilan dipecah:
 
-1. Peramban meminta satu halaman: 200 ulasan.
+1. Peramban meminta satu halaman: 150 ulasan.
 2. Server mengambil satu halaman, menyaring rentang tanggal, menilai nadanya, dan membalas
    `nextToken`.
 3. Peramban mengulang selama `nextToken` ada dan jumlah belum mencapai 1.000.
 4. Angka yang sudah terkumpul menjadi bilah kemajuan, karena kemajuannya memang jumlah halaman.
 
-Batas 1.000 bukan angka bulat yang dipilih tanpa alasan: ia hasil kali lima halaman 200 ulasan, dan
-lima permintaan masih nyaman di dalam batas waktu. Kalau rentang tanggal yang diminta lebih ramai
+Batas 1.000 bukan angka bulat yang dipilih tanpa alasan: ia tercapai dalam tujuh halaman 150 ulasan, dan
+tujuh permintaan masih nyaman di dalam batas waktu. Angka 150 ditentukan Google Play, bukan dipilih.
+Versi awal meminta 200 per panggilan dan tanpa sadar melewatkan ulasan ke-201 sampai 300 di tiap
+putaran. Penjelasannya ada di komentar `web/lib/gplay.ts`. Kalau rentang tanggal yang diminta lebih ramai
 daripada itu, antarmuka menyatakan bahwa pengambilan berhenti di batas dan menyarankan mempersempit
 rentang. Itulah asal fitur peringatan batas, bukan hiasan.
 
@@ -90,7 +92,7 @@ Ulasan yang tidak memuat satu kata pun dikenali model mendapat label kosong dan 
 1. Pengelola membuka dashboard dan memilih aplikasi, atau menempelkan tautan Play Store.
 2. Pengelola menentukan dua tanggal.
 3. Peramban meminta halaman pertama ke `/api/reviews`.
-4. Server memanggil `fetchPage`, menerima 200 ulasan terbaru.
+4. Server memanggil `fetchPage`, menerima 150 ulasan terbaru.
 5. Server menyaring ulasan yang di luar rentang, menilai nadanya dengan `predict`, menyamarkan teks,
    lalu membalas.
 6. Peramban menambahkan hasil ke daftar, memperbarui bilah kemajuan, dan meminta halaman berikutnya.
