@@ -248,7 +248,7 @@ export default function LivePanel({ apps }: { apps: Pilihan[] }) {
         <>
           <LiveSummary items={ulasan} />
           {!jalan && trend(ulasan).length > 0 && (
-            <div className="mt-8" data-testid="grafik-tren" data-periode={isWeekly(ulasan) ? "minggu" : "hari"}>
+            <div className="mt-8" data-testid="tren-ulasan" data-periode={isWeekly(ulasan) ? "minggu" : "hari"}>
               <p className="kicker kicker-garis text-abu">Naik turunnya nada {isWeekly(ulasan) ? "per minggu" : "per hari"}</p>
               <div className="poster mt-4 rounded-xl border-2 border-aspal bg-white p-4 sm:p-6">
                 <LiveTrend rows={trend(ulasan, rentang.start, rentang.end)} weekly={isWeekly(ulasan)} filename={`${berkas}_tren`} />
