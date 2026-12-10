@@ -21,6 +21,8 @@ import platform
 import re
 import sys
 import time
+import urllib.error
+import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -62,6 +64,13 @@ SCENARIOS: list[dict] = [
     dict(id="BB-24", group=BATAS, req="FR-03", goal="Analisis massal lebih dari 1.000 baris", input="1.001 ulasan ditempel", desc="halaman Massal", expect="Pesan bahwa hanya 1.000 pertama yang dibaca, hasil untuk 1.000 ulasan tampil"),
     dict(id="BB-25", group=BATAS, req="NFR-04 (tambahan)", goal="Rute ulasan dibatasi per alamat IP", input="41 permintaan dalam satu menit", desc="POST /api/reviews langsung, setelah jeda 61 detik supaya jendela satu menit dimulai dari nol", expect="Permintaan 1 sampai 40 dijawab biasa, permintaan ke-41 dijawab 429"),
 ]
+
+
+TONE = {"negative": "negatif", "neutral": "netral", "positive": "positif"}
+
+
+def yn(flag: bool) -> str:
+    return "ya" if flag else "tidak"
 
 
 def ms(seconds: float) -> str:
@@ -126,8 +135,20 @@ def set_manual(page: Page, value: str) -> None:
     page.get_by_test_id("input-app-id").fill(value)
 
 
+def wait_for_rate_limit() -> None:
+    """BB-25 membuat alamat IP ini tertahan satu menit. Kalau run sebelumnya baru selesai, tunggu dulu."""
+    req = urllib.request.Request(URL + "/api/reviews", data=b'{"appId": "bukan id"}', headers={"content-type": "application/json"}, method="POST")
+    try:
+        urllib.request.urlopen(req, timeout=30)
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            print("Rute ulasan masih menahan alamat ini dari run sebelumnya, tunggu 61 detik.")
+            time.sleep(61)
+
+
 def run() -> list[dict]:
     results = {s["id"]: dict(s, actual="", status="") for s in SCENARIOS}
+    wait_for_rate_limit()
 
     def note(code: str, ok: bool, text: str) -> None:
         results[code].update(status="LULUS" if ok else "GAGAL", actual=text)
@@ -162,7 +183,7 @@ def run() -> list[dict]:
                 note(code, len(probs) == 3 and words > 0, f"stempel {stamp.inner_text()}, peluang {' / '.join(probs)}, {words} kata ditandai")
             except Exception:
                 shown = page.locator("[data-hasil]").first.get_attribute("data-hasil") if page.locator("[data-hasil]").count() else "tidak ada"
-                note(code, False, f"stempel yang tampil: {shown}")
+                note(code, False, f"stempel yang tampil: {TONE.get(shown, shown)}")
             if code == "BB-01":
                 area.scroll_into_view_if_needed()
                 page.wait_for_timeout(600)
@@ -191,9 +212,9 @@ def run() -> list[dict]:
         try:
             page.locator('section[aria-label="Hasil baca"]').wait_for(timeout=20_000)
             label = page.locator("[data-hasil]").first.get_attribute("data-hasil")
-            note("BB-20", reached, f"kolom ulasan tercapai dengan Tab: {reached}, hasil tampil dengan nada {label}")
+            note("BB-20", reached, f"kolom ulasan tercapai dengan Tab: {yn(reached)}, hasil tampil dengan nada {TONE.get(label, label)}")
         except Exception:
-            note("BB-20", False, f"kolom ulasan tercapai dengan Tab: {reached}, hasil tidak tampil")
+            note("BB-20", False, f"kolom ulasan tercapai dengan Tab: {yn(reached)}, hasil tidak tampil")
 
         # halaman Massal
         page.goto(URL + "/massal", wait_until="domcontentloaded")
@@ -207,7 +228,7 @@ def run() -> list[dict]:
         read = int(number(texts[0][1])) if texts else 0
         per_tone = [int(t[2].split()[0].replace(".", "")) for t in texts[1:4]] if len(texts) == 4 else []
         agree = page.get_by_text(re.compile(r"Cocok dengan label dari bintang")).count() > 0
-        note("BB-04", len(texts) == 4 and sum(per_tone) == read and agree, f"ulasan dibaca {read}, negatif {per_tone[0] if per_tone else '?'}, netral {per_tone[1] if per_tone else '?'}, positif {per_tone[2] if per_tone else '?'}, kecocokan bintang tampil: {agree}")
+        note("BB-04", len(texts) == 4 and sum(per_tone) == read and agree, f"ulasan dibaca {read}, negatif {per_tone[0] if per_tone else '?'}, netral {per_tone[1] if per_tone else '?'}, positif {per_tone[2] if per_tone else '?'}, kecocokan bintang tampil: {yn(agree)}")
         page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")
         stats.first.scroll_into_view_if_needed()
         page.wait_for_timeout(500)
@@ -294,7 +315,7 @@ def run() -> list[dict]:
             page.get_by_test_id(f"filter-{key}").click()
             page.wait_for_timeout(300)
             checks.append((key, list_count(page), int(m[key + "_n"].split()[0].replace(".", ""))))
-        note("BB-08", all(a == b for _, a, b in checks), ", ".join(f"{k}: daftar {a}, kartu {b}" for k, a, b in checks))
+        note("BB-08", all(a == b for _, a, b in checks), ", ".join(f"{TONE[k]}: daftar {a}, kartu {b}" for k, a, b in checks))
 
         page.get_by_test_id("filter-semua").click()
         before = list_count(page)
@@ -305,7 +326,7 @@ def run() -> list[dict]:
             hit = re.search(r"([\d.]+) orang setuju", text)
             likes.append(int(hit.group(1).replace(".", "")) if hit else 0)
         ordered = likes == sorted(likes, reverse=True)
-        note("BB-09", list_count(page) == before and ordered, f"baris sebelum {before}, sesudah {list_count(page)}, {len(likes)} baris yang tampil terurut menurun: {ordered}")
+        note("BB-09", list_count(page) == before and ordered, f"baris sebelum {before}, sesudah {list_count(page)}, {len(likes)} baris yang tampil terurut menurun: {yn(ordered)}")
 
         total = filter_count(page, "semua")
         with page.expect_download() as dl:
@@ -319,7 +340,7 @@ def run() -> list[dict]:
         page.wait_for_timeout(300)
         shown = page.get_by_test_id("ulasan").all_inner_texts()
         all_match = all("login" in t.lower() for t in shown)
-        note("BB-10", all_match and list_count(page) <= total, f"{list_count(page)} dari {total} ulasan memuat kata login, semua yang tampil cocok: {all_match}")
+        note("BB-10", all_match and list_count(page) <= total, f"{list_count(page)} dari {total} ulasan memuat kata login, semua yang tampil cocok: {yn(all_match)}")
         page.get_by_test_id("cari").fill("")
 
         first_word = page.get_by_test_id("kata-negative").locator("li button").first
@@ -360,7 +381,7 @@ def run() -> list[dict]:
         cdp.send("Network.emulateNetworkConditions", {"offline": False, "latency": 0, "downloadThroughput": -1, "uploadThroughput": -1})
         msg = alert(page)
         kept = page.get_by_test_id("progres").inner_text()
-        note("BB-18", had_cancel and "dibatalkan" in msg and page.get_by_test_id("tombol-ambil").is_enabled(), f"tombol Batalkan muncul: {had_cancel}, pesan: {msg or '(tidak ada)'}, tersimpan: {kept}")
+        note("BB-18", had_cancel and "dibatalkan" in msg and page.get_by_test_id("tombol-ambil").is_enabled(), f"tombol Batalkan muncul: {yn(had_cancel)}, pesan: {msg or '(tidak ada)'}, tersimpan: {kept}")
 
         page.get_by_test_id("pilih-aplikasi").select_option("com.Info_BMKG")
         page.get_by_test_id("input-start").fill(date(2026, 1, 1).isoformat())
@@ -380,7 +401,7 @@ def run() -> list[dict]:
         fetch_live(ph)
         width = ph.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
         shown = ph.get_by_test_id("hasil").count() > 0
-        note("BB-19", shown and width[0] <= width[1], f"hasil tampil: {shown}, lebar isi {width[0]} px, lebar layar {width[1]} px")
+        note("BB-19", shown and width[0] <= width[1], f"hasil tampil: {yn(shown)}, lebar isi {width[0]} px, lebar layar {width[1]} px")
         scroll_to(ph, "hasil")
         ph.screenshot(path=str(SHOTS / "07-ponsel.png"))
         phone.close()
