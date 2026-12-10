@@ -64,8 +64,9 @@ Catatan untuk pengamat:
 
 Satu lembar untuk tiap peserta.
 
-Kode peserta: P__ &nbsp; Tanggal: ________ &nbsp; Perangkat: laptop / ponsel &nbsp; Peramban: ________
-&nbsp; Bahasa Windows: ________ &nbsp; Pengamat: ________
+| Kode peserta | Tanggal | Perangkat | Peramban | Bahasa Windows | Pengamat |
+|---|---|---|---|---|---|
+| P__ |  | laptop / ponsel |  |  |  |
 
 | Tugas | Status (selesai / dibantu / tidak selesai) | Waktu (menit:detik) | Bagian yang membuat ragu | Ucapan peserta yang penting |
 |---|---|---|---|---|
