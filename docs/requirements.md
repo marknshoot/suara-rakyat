@@ -55,7 +55,7 @@ pengambilan ulasan dari Google Play, dan hanya itu yang berubah pada alur kerja 
 | NFR-03 | Nada yang tampil identik dengan model penelitian | uji paritas 3.018 teks, selisih peluang di bawah 1e-6 |
 | NFR-04 | Berjalan tanpa biaya: hosting statis dan API publik | Vercel paket gratis, Google Play tanpa kunci API |
 | NFR-05 | Tidak menyimpan ulasan siapa pun di server | tidak ada basis data, tidak ada berkas catatan |
-| NFR-06 | Semua tugas utama selesai tanpa bantuan setelah dijelaskan sekali | uji pakai, empat tugas T1-T4, setelah rilis |
+| NFR-06 | Semua tugas utama selesai tanpa bantuan setelah dijelaskan sekali | uji pakai, empat tugas T1-T4 di `usability_test.md`, setelah rilis |
 
 NFR-06 menggantikan ukuran kuesioner yang sebelumnya direncanakan. Alasannya sederhana: yang akan
 dijalankan adalah uji pakai dan wawancara, bukan kuesioner, sehingga ukurannya harus bisa dijawab
