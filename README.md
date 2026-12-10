@@ -38,8 +38,8 @@ npm start
 # sisi Python: paritas model, tokenisasi, penyamaran
 python -m pytest -q          # 10 tes
 
-# sisi TypeScript: rentang tanggal, batas, penyamaran
-cd web && npm test           # 8 tes
+# sisi TypeScript: tanggal WIB, application ID, batas, penyamaran, kata penentu, ringkasan live
+cd web && npm test           # 25 tes
 
 # paritas penuh tiga model atas 3.018 teks
 cd web && npm run parity
