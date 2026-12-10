@@ -4,16 +4,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import DashboardAplikasi, { type DataAplikasi } from "@/components/DashboardAplikasi";
 import SiteHeader, { SiteFooter } from "@/components/SiteHeader";
+import type { TrendData } from "@/components/TrendChart";
 import { nf } from "@/lib/fmt";
 
 export const metadata: Metadata = {
   title: "Dashboard aplikasi · Suara Rakyat",
-  description: "Ringkasan ulasan warga untuk enam aplikasi layanan publik: porsi keluhan, hal yang paling sering dikeluhkan dan dipuji.",
+  description: "Ringkasan ulasan warga untuk enam aplikasi layanan publik: porsi keluhan, hal yang paling sering dikeluhkan dan dipuji, dan tren per kuartal.",
 };
 
 // path ditulis lengkap (bukan dari variabel) supaya Turbopack tidak ikut menyertakan seluruh proyek
 export default function Dashboard() {
   const data = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "aplikasi.json"), "utf8")) as DataAplikasi;
+  const extrasFile = path.join(process.cwd(), "data", "extras.json");
+  const trend = fs.existsSync(extrasFile) ? (JSON.parse(fs.readFileSync(extrasFile, "utf8")) as { trend: TrendData }).trend : null;
 
   return (
     <>
@@ -42,7 +45,7 @@ export default function Dashboard() {
             .
           </div>
           <div className="mt-12">
-            <DashboardAplikasi data={data} />
+            <DashboardAplikasi data={data} trend={trend} />
           </div>
           <p className="mt-12 max-w-3xl text-xs text-abu">
             Sumber: dataset IGAR v3 (Isnan dan Pardamean, 2025), lisensi CC BY 4.0. Daftar keluhan dan pujian dipilih otomatis dengan membandingkan
