@@ -20,7 +20,8 @@ penilaian peserta uji pakai di `usability_test.md` bagian 6.2.
 | 8 | Mengurangi beban ingatan | Isian, ringkasan, tren, kata penentu, dan daftar ada di satu halaman. Nama aplikasi dan rentang tanggal selalu tertulis di atas hasil. Klik sebuah kata langsung menyaring daftar dan menggulir ke ulasannya | BB-06, BB-16 | Hasil hilang kalau halaman dimuat ulang. Ini sengaja karena tidak ada yang disimpan, tetapi pengguna perlu diberi tahu |
 
 Kode BB merujuk ke skenario di `tests/blackbox/run.py`. Semuanya lulus pada build produksi lokal
-10 Desember 2026. Tangkapan layarnya ada di `tests/blackbox/screenshots/`.
+dari `main` setelah PR #31 sampai #34 digabung, 11 Desember 2026. Tangkapan layarnya ada di
+`tests/blackbox/screenshots/`.
 
 ## 2. Nilai dari tim pengembang
 
