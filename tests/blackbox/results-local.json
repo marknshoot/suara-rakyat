@@ -1,7 +1,7 @@
 {
   "meta": {
     "url": "http://localhost:3107",
-    "time_utc": "2026-12-10T16:25:22+00:00",
+    "time_utc": "2026-12-11T03:26:27+00:00",
     "python": "3.14.3",
     "passed": 25,
     "total": 25
@@ -70,7 +70,7 @@
       "input": "app.bpjs.mobile, 7 hari terakhir",
       "desc": "Dashboard, panel Ulasan terbaru, rentang bawaan",
       "expect": "Judul Mobile JKN, empat kartu angka, persen tiga nada berjumlah 100%, kecocokan dengan bintang ditampilkan",
-      "actual": "MOBILE JKN: 407 ulasan dibaca, negatif 55,5%, netral 4,7%, positif 39,8% (jumlah 100,0%). Nada hasil model sama dengan nada dari bintang pada 85,7% ulasan terbaca.",
+      "actual": "MOBILE JKN: 365 ulasan dibaca, negatif 55,6%, netral 5,5%, positif 38,9% (jumlah 100,0%). Nada hasil model sama dengan nada dari bintang pada 85,5% ulasan terbaca.",
       "status": "LULUS"
     },
     {
@@ -92,7 +92,7 @@
       "input": "filter Negatif lalu Positif",
       "desc": "hasil BB-06",
       "expect": "Jumlah baris daftar sama dengan jumlah ulasan nada itu di kartu ringkasan",
-      "actual": "negatif: daftar 226, kartu 226, positif: daftar 162, kartu 162",
+      "actual": "negatif: daftar 203, kartu 203, positif: daftar 142, kartu 142",
       "status": "LULUS"
     },
     {
@@ -103,7 +103,7 @@
       "input": "urutan Paling banyak disukai",
       "desc": "hasil BB-06",
       "expect": "Daftar terurut menurun menurut jumlah disukai dan jumlah baris tidak berubah",
-      "actual": "baris sebelum 407, sesudah 407, 50 baris yang tampil terurut menurun: ya",
+      "actual": "baris sebelum 365, sesudah 365, 50 baris yang tampil terurut menurun: ya",
       "status": "LULUS"
     },
     {
@@ -114,7 +114,7 @@
       "input": "login",
       "desc": "hasil BB-06, kolom Cari kata",
       "expect": "Semua ulasan yang tampil memuat kata login",
-      "actual": "23 dari 407 ulasan memuat kata login, semua yang tampil cocok: ya",
+      "actual": "21 dari 365 ulasan memuat kata login, semua yang tampil cocok: ya",
       "status": "LULUS"
     },
     {
@@ -125,7 +125,7 @@
       "input": "tombol Unduh CSV",
       "desc": "hasil BB-06",
       "expect": "Kolom tanggal, bintang, nada, keyakinan, disukai, dibalas, ulasan, jumlah baris sama dengan ulasan diambil, tanpa nama pengulas",
-      "actual": "suara-rakyat_app.bpjs.mobile_2026-12-04_2026-12-10.csv, kolom ['tanggal', 'bintang', 'nada', 'keyakinan', 'disukai', 'dibalas', 'ulasan'], 407 baris data, ulasan diambil 407",
+      "actual": "suara-rakyat_app.bpjs.mobile_2026-12-05_2026-12-11.csv, kolom ['tanggal', 'bintang', 'nada', 'keyakinan', 'disukai', 'dibalas', 'ulasan'], 365 baris data, ulasan diambil 365",
       "status": "LULUS"
     },
     {
@@ -169,7 +169,7 @@
       "input": "https://play.google.com/store/apps/details?id=com.kai.kaiticketing&hl=id",
       "desc": "kolom paket atau tautan",
       "expect": "Hasil untuk Access by KAI tampil",
-      "actual": "judul hasil: ACCESS BY KAI, 228 ulasan pada rentang ini",
+      "actual": "judul hasil: ACCESS BY KAI, 204 ulasan pada rentang ini",
       "status": "LULUS"
     },
     {
@@ -180,7 +180,7 @@
       "input": "kata pertama daftar keluhan",
       "desc": "hasil BB-06",
       "expect": "Filter Negatif aktif, kolom cari berisi kata itu, semua baris negatif dan memuat kata itu",
-      "actual": "kata ribet: filter Negatif aktif, 21 ulasan negatif memuat kata itu",
+      "actual": "kata ribet: filter Negatif aktif, 25 ulasan negatif memuat kata itu",
       "status": "LULUS"
     },
     {
@@ -191,7 +191,7 @@
       "input": "tombol 30 hari terakhir",
       "desc": "Dashboard, panel Ulasan terbaru",
       "expect": "Tanggal mulai 29 hari sebelum hari ini dan tanggal akhir hari ini (WIB)",
-      "actual": "rentang 2026-11-11 sampai 2026-12-10, harapan 2026-11-11 sampai 2026-12-10",
+      "actual": "rentang 2026-11-12 sampai 2026-12-11, harapan 2026-11-12 sampai 2026-12-11",
       "status": "LULUS"
     },
     {
@@ -235,7 +235,7 @@
       "input": "hasil BB-06",
       "desc": "waktu tiap panggilan /api/reviews dicatat browser",
       "expect": "Setiap permintaan selesai di bawah batas fungsi 30 detik dan satu pemantauan 7 hari selesai di bawah 30 detik",
-      "actual": "3 permintaan, terlama 0,4 detik, total 1,4 detik untuk 407 ulasan",
+      "actual": "3 permintaan, terlama 0,5 detik, total 1,3 detik untuk 365 ulasan",
       "status": "LULUS"
     },
     {
@@ -246,7 +246,7 @@
       "input": "com.bpjstku, 90 hari terakhir",
       "desc": "aplikasi dengan ratusan ulasan per hari",
       "expect": "Pengambilan berhenti di 1.000 ulasan dan peringatan batas tampil",
-      "actual": "1.000 ulasan diambil dalam 2,4 detik (999 terbaca, 1 lainnya tidak terbaca). Peringatan: Berhenti di batas 1.000 ulasan. Ulasan tertua yang terambil bertanggal 2026-12-03. Persempit rentang tanggal untuk melihat semuanya.",
+      "actual": "1.000 ulasan diambil dalam 2,5 detik (999 terbaca, 1 lainnya tidak terbaca). Peringatan: Berhenti di batas 1.000 ulasan. Ulasan tertua yang terambil bertanggal 2026-12-03. Persempit rentang tanggal untuk melihat semuanya.",
       "status": "LULUS"
     },
     {
@@ -257,7 +257,7 @@
       "input": "com.Info_BMKG, 1 Januari 2026 sampai hari ini",
       "desc": "aplikasi yang ulasannya jarang",
       "expect": "Grafik tren per minggu",
-      "actual": "580 ulasan dalam 1,6 detik, grafik tren per minggu",
+      "actual": "581 ulasan dalam 1,6 detik, grafik tren per minggu",
       "status": "LULUS"
     },
     {

@@ -52,7 +52,7 @@ Catatan untuk pengamat:
   peserta.
 - **T3.** Peserta memilih aplikasinya sendiri. Kalau tidak punya ide, sodorkan tautan cadangan
   `https://play.google.com/store/apps/details?id=com.icon.pln123` (PLN Mobile, dicek ada pada
-  10 Desember 2026). Periksa lagi sehari sebelum sesi.
+  11 Desember 2026). Periksa lagi sehari sebelum sesi.
 - **T4.** CSV memakai pemisah koma. Di Windows berbahasa Indonesia, pemisah daftar bawaan adalah
   titik koma, jadi berkas yang dibuka dengan klik ganda kemungkinan tampil dalam satu kolom. Kalau
   itu terjadi, status tugas tetap dicatat apa adanya dan bahasa Windows peserta ditulis di kolom
