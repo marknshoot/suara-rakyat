@@ -43,6 +43,9 @@ cd web && npm test           # 25 tes
 
 # paritas penuh tiga model atas 3.018 teks
 cd web && npm run parity
+
+# 25 skenario black box di browser, aplikasi harus sudah berjalan (lihat tests/blackbox/README.md)
+python tests/blackbox/run.py http://localhost:3000 local
 ```
 
 Hasil paritas yang diharapkan: tidak ada label yang berbeda, selisih peluang terbesar di bawah
@@ -53,7 +56,7 @@ Hasil paritas yang diharapkan: tidak ada label yang berbeda, selisih peluang ter
 ```
 web/            produk: Next.js, tiga rute API, komponen, dan bobot model
 model.py        acuan Python untuk penelitian dan uji paritas
-tests/          uji Python dan berkas sampel paritas
+tests/          uji Python, berkas sampel paritas, dan skenario black box (tests/blackbox/)
 notebooks/      notebook penelitian dan bukti jalannya
 reports/        angka dan gambar beku untuk laporan
 docs/           kebutuhan, audit data, rancangan, aturan teks, protokol evaluasi, diagram

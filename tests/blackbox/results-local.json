@@ -1,0 +1,286 @@
+{
+  "meta": {
+    "url": "http://localhost:3107",
+    "time_utc": "2026-12-10T16:25:22+00:00",
+    "python": "3.14.3",
+    "passed": 25,
+    "total": 25
+  },
+  "scenarios": [
+    {
+      "id": "BB-01",
+      "group": "Fungsionalitas inti",
+      "req": "FR-04",
+      "goal": "Membaca nada satu ulasan keluhan",
+      "input": "aplikasinya error terus, tidak bisa login dari kemarin",
+      "desc": "halaman Coba, tombol Baca nadanya",
+      "expect": "Stempel Negatif tampil bersama tiga peluang dan kata yang menentukan hasil",
+      "actual": "stempel NEGATIF, peluang 93% / 6% / 1%, 8 kata ditandai",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-02",
+      "group": "Fungsionalitas inti",
+      "req": "FR-04",
+      "goal": "Membaca nada satu ulasan pujian",
+      "input": "mantap, sangat membantu daftar antrean di faskes",
+      "desc": "halaman Coba",
+      "expect": "Stempel Positif tampil",
+      "actual": "stempel POSITIF, peluang 1% / 5% / 94%, 7 kata ditandai",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-03",
+      "group": "Fungsionalitas inti",
+      "req": "FR-09",
+      "goal": "Teks tanpa kata yang dikenali tidak ditebak",
+      "input": "⭐⭐⭐",
+      "desc": "halaman Coba",
+      "expect": "Hasil Tidak terbaca, tanpa stempel nada",
+      "actual": "Tidak terbaca tampil, tidak ada stempel nada",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-04",
+      "group": "Fungsionalitas inti",
+      "req": "FR-04, FR-05",
+      "goal": "Analisis massal dari CSV contoh",
+      "input": "tombol Pakai 200 ulasan contoh",
+      "desc": "halaman Massal, kolom ulasan dan bintang dari berkas contoh",
+      "expect": "Empat kartu angka tampil, jumlah tiga nada sama dengan ulasan dibaca, kecocokan dengan bintang ditampilkan",
+      "actual": "ulasan dibaca 200, negatif 128, netral 14, positif 58, kecocokan bintang tampil: ya",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-05",
+      "group": "Fungsionalitas inti",
+      "req": "FR-08",
+      "goal": "Unduh hasil analisis massal",
+      "input": "tiga ulasan ditempel, satu per baris",
+      "desc": "halaman Massal, mode Tempel teks",
+      "expect": "CSV terunduh dengan kolom tambahan nada dan keyakinan, tiga baris data",
+      "actual": "hasil-suara-rakyat.csv, kolom ['ulasan', 'nada', 'keyakinan'], 3 baris data",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-06",
+      "group": "Fungsionalitas inti",
+      "req": "FR-01, FR-02, FR-03, FR-04, FR-05",
+      "goal": "Mengambil ulasan terbaru Mobile JKN",
+      "input": "app.bpjs.mobile, 7 hari terakhir",
+      "desc": "Dashboard, panel Ulasan terbaru, rentang bawaan",
+      "expect": "Judul Mobile JKN, empat kartu angka, persen tiga nada berjumlah 100%, kecocokan dengan bintang ditampilkan",
+      "actual": "MOBILE JKN: 407 ulasan dibaca, negatif 55,5%, netral 4,7%, positif 39,8% (jumlah 100,0%). Nada hasil model sama dengan nada dari bintang pada 85,7% ulasan terbaca.",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-07",
+      "group": "Fungsionalitas inti",
+      "req": "FR-06, FR-07",
+      "goal": "Tren dan kata penentu untuk ulasan terbaru",
+      "input": "hasil BB-06",
+      "desc": "Dashboard, panel Ulasan terbaru",
+      "expect": "Grafik tren per hari dan dua daftar kata penentu tampil",
+      "actual": "grafik tren per hari, kata penentu keluhan 10 baris, pujian 10 baris",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-08",
+      "group": "Fungsionalitas inti",
+      "req": "FR-08",
+      "goal": "Menyaring daftar per nada",
+      "input": "filter Negatif lalu Positif",
+      "desc": "hasil BB-06",
+      "expect": "Jumlah baris daftar sama dengan jumlah ulasan nada itu di kartu ringkasan",
+      "actual": "negatif: daftar 226, kartu 226, positif: daftar 162, kartu 162",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-09",
+      "group": "Fungsionalitas inti",
+      "req": "FR-08",
+      "goal": "Mengurutkan daftar",
+      "input": "urutan Paling banyak disukai",
+      "desc": "hasil BB-06",
+      "expect": "Daftar terurut menurun menurut jumlah disukai dan jumlah baris tidak berubah",
+      "actual": "baris sebelum 407, sesudah 407, 50 baris yang tampil terurut menurun: ya",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-10",
+      "group": "Fungsionalitas inti",
+      "req": "FR-08",
+      "goal": "Mencari kata di daftar",
+      "input": "login",
+      "desc": "hasil BB-06, kolom Cari kata",
+      "expect": "Semua ulasan yang tampil memuat kata login",
+      "actual": "23 dari 407 ulasan memuat kata login, semua yang tampil cocok: ya",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-11",
+      "group": "Fungsionalitas inti",
+      "req": "FR-08, FR-09",
+      "goal": "Unduh CSV ulasan terbaru",
+      "input": "tombol Unduh CSV",
+      "desc": "hasil BB-06",
+      "expect": "Kolom tanggal, bintang, nada, keyakinan, disukai, dibalas, ulasan, jumlah baris sama dengan ulasan diambil, tanpa nama pengulas",
+      "actual": "suara-rakyat_app.bpjs.mobile_2026-12-04_2026-12-10.csv, kolom ['tanggal', 'bintang', 'nada', 'keyakinan', 'disukai', 'dibalas', 'ulasan'], 407 baris data, ulasan diambil 407",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-12",
+      "group": "Usabilitas",
+      "req": "FR-02",
+      "goal": "Menolak tanggal mulai setelah tanggal akhir",
+      "input": "mulai hari ini, akhir 3 hari lalu",
+      "desc": "Dashboard, panel Ulasan terbaru",
+      "expect": "Pesan galat tentang tanggal muncul dan tidak ada ulasan yang diambil",
+      "actual": "pesan: Tanggal mulai tidak boleh setelah tanggal akhir.",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-13",
+      "group": "Usabilitas",
+      "req": "FR-01",
+      "goal": "Menolak application ID yang tidak valid",
+      "input": "bukan id",
+      "desc": "kolom paket atau tautan",
+      "expect": "Pesan meminta application ID yang valid",
+      "actual": "pesan: Isi application ID yang valid, misalnya com.bpjstku, atau tempel tautan Play Store-nya.",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-14",
+      "group": "Usabilitas",
+      "req": "FR-01",
+      "goal": "Memberi tahu aplikasi yang tidak ada",
+      "input": "com.suararakyat.tidakada",
+      "desc": "kolom paket atau tautan",
+      "expect": "Pesan application ID tidak ditemukan di Google Play Indonesia",
+      "actual": "pesan: Application ID com.suararakyat.tidakada tidak ditemukan di Google Play Indonesia. Cek lagi ejaannya.",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-15",
+      "group": "Usabilitas",
+      "req": "FR-01",
+      "goal": "Menerima tautan Play Store utuh",
+      "input": "https://play.google.com/store/apps/details?id=com.kai.kaiticketing&hl=id",
+      "desc": "kolom paket atau tautan",
+      "expect": "Hasil untuk Access by KAI tampil",
+      "actual": "judul hasil: ACCESS BY KAI, 228 ulasan pada rentang ini",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-16",
+      "group": "Usabilitas",
+      "req": "FR-07, FR-08",
+      "goal": "Klik kata penentu untuk membaca keluhannya",
+      "input": "kata pertama daftar keluhan",
+      "desc": "hasil BB-06",
+      "expect": "Filter Negatif aktif, kolom cari berisi kata itu, semua baris negatif dan memuat kata itu",
+      "actual": "kata ribet: filter Negatif aktif, 21 ulasan negatif memuat kata itu",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-17",
+      "group": "Usabilitas",
+      "req": "FR-02",
+      "goal": "Rentang cepat",
+      "input": "tombol 30 hari terakhir",
+      "desc": "Dashboard, panel Ulasan terbaru",
+      "expect": "Tanggal mulai 29 hari sebelum hari ini dan tanggal akhir hari ini (WIB)",
+      "actual": "rentang 2026-11-11 sampai 2026-12-10, harapan 2026-11-11 sampai 2026-12-10",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-18",
+      "group": "Usabilitas",
+      "req": "FR-03",
+      "goal": "Membatalkan pengambilan yang lama",
+      "input": "com.bpjstku, 90 hari terakhir, batal sesudah halaman pertama",
+      "desc": "tombol Batalkan, koneksi diperlambat 1,5 detik per permintaan lewat emulasi jaringan Chromium supaya ada waktu untuk membatalkan",
+      "expect": "Pesan dibatalkan muncul, ulasan yang sudah terkumpul tetap tampil, tombol Ambil bisa dipakai lagi",
+      "actual": "tombol Batalkan muncul: ya, pesan: Pengambilan dibatalkan. Ulasan yang sudah terkumpul tetap ditampilkan., tersimpan: 150 ulasan pada rentang ini",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-19",
+      "group": "Usabilitas",
+      "req": "NFR-01",
+      "goal": "Dipakai di layar ponsel",
+      "input": "lebar 390 px, Mobile JKN 7 hari",
+      "desc": "Dashboard di viewport ponsel",
+      "expect": "Hasil tampil dan tidak ada bagian yang perlu digeser ke samping",
+      "actual": "hasil tampil: ya, lebar isi 390 px, lebar layar 390 px",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-20",
+      "group": "Usabilitas",
+      "req": "NFR-01",
+      "goal": "Dipakai tanpa mouse",
+      "input": "Tab sampai kolom ulasan, ketik, Ctrl + Enter",
+      "desc": "halaman Coba, hanya papan ketik",
+      "expect": "Hasil baca tampil",
+      "actual": "kolom ulasan tercapai dengan Tab: ya, hasil tampil dengan nada negatif",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-21",
+      "group": "Performa dan batas 1.000 ulasan",
+      "req": "NFR-02",
+      "goal": "Waktu tiap permintaan ulasan",
+      "input": "hasil BB-06",
+      "desc": "waktu tiap panggilan /api/reviews dicatat browser",
+      "expect": "Setiap permintaan selesai di bawah batas fungsi 30 detik dan satu pemantauan 7 hari selesai di bawah 30 detik",
+      "actual": "3 permintaan, terlama 0,4 detik, total 1,4 detik untuk 407 ulasan",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-22",
+      "group": "Performa dan batas 1.000 ulasan",
+      "req": "FR-03",
+      "goal": "Berhenti tepat di 1.000 ulasan",
+      "input": "com.bpjstku, 90 hari terakhir",
+      "desc": "aplikasi dengan ratusan ulasan per hari",
+      "expect": "Pengambilan berhenti di 1.000 ulasan dan peringatan batas tampil",
+      "actual": "1.000 ulasan diambil dalam 2,4 detik (999 terbaca, 1 lainnya tidak terbaca). Peringatan: Berhenti di batas 1.000 ulasan. Ulasan tertua yang terambil bertanggal 2026-12-03. Persempit rentang tanggal untuk melihat semuanya.",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-23",
+      "group": "Performa dan batas 1.000 ulasan",
+      "req": "FR-06",
+      "goal": "Rentang panjang memakai tren mingguan",
+      "input": "com.Info_BMKG, 1 Januari 2026 sampai hari ini",
+      "desc": "aplikasi yang ulasannya jarang",
+      "expect": "Grafik tren per minggu",
+      "actual": "580 ulasan dalam 1,6 detik, grafik tren per minggu",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-24",
+      "group": "Performa dan batas 1.000 ulasan",
+      "req": "FR-03",
+      "goal": "Analisis massal lebih dari 1.000 baris",
+      "input": "1.001 ulasan ditempel",
+      "desc": "halaman Massal",
+      "expect": "Pesan bahwa hanya 1.000 pertama yang dibaca, hasil untuk 1.000 ulasan tampil",
+      "actual": "pesan: Ada 1.001 ulasan. Maksimal 1.000 per kiriman, jadi hanya 1.000 pertama yang dibaca. Kartu ulasan dibaca: 1.000",
+      "status": "LULUS"
+    },
+    {
+      "id": "BB-25",
+      "group": "Performa dan batas 1.000 ulasan",
+      "req": "NFR-04 (tambahan)",
+      "goal": "Rute ulasan dibatasi per alamat IP",
+      "input": "41 permintaan dalam satu menit",
+      "desc": "POST /api/reviews langsung, setelah jeda 61 detik supaya jendela satu menit dimulai dari nol",
+      "expect": "Permintaan 1 sampai 40 dijawab biasa, permintaan ke-41 dijawab 429",
+      "actual": "permintaan 1 sampai 40 dijawab [400], permintaan ke-41 dijawab 429, 429 pertama pada permintaan ke-41",
+      "status": "LULUS"
+    }
+  ]
+}
