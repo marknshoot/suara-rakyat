@@ -32,14 +32,14 @@ hidup.
 | Hal | Nilai | Di mana |
 |---|---|---|
 | Batas satu pencarian | 1.000 ulasan | `CAP_REVIEWS` di `web/lib/cap.ts` |
-| Ukuran satu halaman | 200 ulasan | `PAGE_REVIEWS` di `web/lib/cap.ts` |
-| Permintaan sampai batas | lima | 1.000 dibagi 200 |
+| Ukuran satu halaman | 150 ulasan | `PAGE_REVIEWS` di `web/lib/cap.ts` |
+| Permintaan sampai batas | tujuh | 1.000 dibagi 150, dibulatkan ke atas |
 | Batas waktu satu permintaan | 30 detik | `maxDuration` di `web/app/api/reviews/route.ts` |
 
 Alasannya ada di `docs/design.md` bagian 3; ringkasnya begini. Aplikasi ini berjalan sebagai fungsi
 serverless, dan fungsi seperti itu punya batas waktu. Mengambil sepuluh ribu ulasan dalam satu
 permintaan akan melewatinya, jadi pengambilan dipecah menjadi halaman: peramban meminta satu halaman,
-server menjawab dengan 200 ulasan yang sudah dinilai beserta `nextToken`, lalu peramban meminta halaman
+server menjawab dengan 150 ulasan yang sudah dinilai beserta `nextToken`, lalu peramban meminta halaman
 berikutnya. Satu permintaan selalu selesai jauh di dalam batas waktunya, berapa pun besar rentang
 tanggal yang diminta.
 
@@ -50,7 +50,7 @@ semuanya." Peringatan itu bukan hiasan: ia satu-satunya tempat pengguna diberi t
 tidak lengkap.
 
 Karena satu halaman adalah satu langkah, kemajuannya bisa dihitung: selama pengambilan, panel menulis
-"halaman 3, 600 ulasan", dan itu jumlah halaman yang benar-benar sudah diambil, bukan perkiraan.
+"halaman 3, 450 ulasan", dan itu jumlah halaman yang benar-benar sudah diambil, bukan perkiraan.
 
 ## 3. Tiga asumsi yang menjaga biayanya nol
 
@@ -60,8 +60,8 @@ Karena satu halaman adalah satu langkah, kemajuannya bisa dihitung: selama penga
 | Tidak ada penyimpanan berkas | tidak ada bucket, tidak ada unggahan, tidak ada berkas catatan | satu-satunya berkas yang dibaca adalah bobot model di `web/model/`, yang ikut bundel build dan hanya dibaca |
 | Tidak ada kunci API | tidak ada variabel lingkungan, tidak ada rahasia yang harus diputar | Google Play dibaca lewat `google-play-scraper` tanpa kunci, sehingga panel Environment Variables tetap kosong |
 
-Ketiganya harus tetap benar. Menambah satu saja — menyimpan hasil pencarian di basis data, menerima
-unggahan, atau memakai API berbayar — memindahkan projek ini ke paket berbayar dan ke pekerjaan
+Ketiganya harus tetap benar. Menambah satu saja (menyimpan hasil pencarian di basis data, menerima
+unggahan, atau memakai API berbayar) memindahkan projek ini ke paket berbayar dan ke pekerjaan
 pemeliharaan yang tidak direncanakan.
 
 ## 4. Menjalankan rute langsung di komputer sendiri
@@ -94,7 +94,7 @@ Balasannya satu halaman, dengan tiga isi:
 
 | Kunci | Isi |
 |---|---|
-| `reviews` | paling banyak 200 ulasan pada rentang tanggal: `id`, `at`, `score`, `content` yang sudah disamarkan, `label`, dan `confidence`. Ulasan tanpa satu kata pun dikenali model mendapat `label` kosong |
+| `reviews` | paling banyak 150 ulasan pada rentang tanggal: `id`, `at`, `score`, `content` yang sudah disamarkan, `label`, dan `confidence`. Ulasan tanpa satu kata pun dikenali model mendapat `label` kosong |
 | `nextToken` | penanda halaman berikutnya; `null` kalau halaman sudah habis atau sudah melewati tanggal mulai |
 | `cap` | 1.000, supaya peramban tidak perlu menebak batasnya |
 
@@ -106,15 +106,15 @@ Galat balasannya juga tetap: 400 untuk paket aplikasi kosong atau tanggal mulai 
 ## 5. Yang rusak kalau batasnya dinaikkan
 
 Batas itu satu angka di `web/lib/cap.ts`. Menaikkannya tidak membuat satu permintaan kehabisan waktu,
-karena satu permintaan tetap 200 ulasan; yang berubah adalah panjang keseluruhan pengambilan dan
+karena satu permintaan tetap 150 ulasan. Yang berubah adalah panjang keseluruhan pengambilan dan
 biayanya. Yang lebih dulu terasa:
 
 | Yang berubah | Akibat |
 |---|---|
-| Jumlah permintaan | naik lurus dengan batas: 2.000 ulasan berarti sepuluh halaman, 10.000 berarti lima puluh halaman, masing-masing satu pemanggilan fungsi |
-| Bobot model dibaca ulang tiap halaman | setiap permintaan memuat `meta.json`, `vocab_word.txt`, `vocab_char.txt`, `idf.f32`, dan `coef_svm.f32` — sekitar 9,1 MB — lalu menilai 200 ulasan; biaya CPU naik sebanding jumlah halaman |
-| Kuota paket gratis | dihitung per pemanggilan fungsi dan per waktu eksekusi, jadi lima puluh halaman menghabiskannya sepuluh kali lebih cepat daripada lima halaman |
-| Kesabaran pengguna | pengambilan berjalan di peramban dan berhenti kalau tab ditutup; menunggu lima puluh halaman jauh lebih lama daripada lima |
+| Jumlah permintaan | naik lurus dengan batas: 2.000 ulasan berarti empat belas halaman, 10.000 berarti enam puluh tujuh halaman, masing-masing satu pemanggilan fungsi |
+| Bobot model dibaca ulang tiap halaman | setiap permintaan memuat `meta.json`, `vocab_word.txt`, `vocab_char.txt`, `idf.f32`, dan `coef_svm.f32`, sekitar 9,1 MB, lalu menilai 150 ulasan. biaya CPU naik sebanding jumlah halaman |
+| Kuota paket gratis | dihitung per pemanggilan fungsi dan per waktu eksekusi, jadi enam puluh tujuh halaman menghabiskannya hampir sepuluh kali lebih cepat daripada tujuh halaman |
+| Kesabaran pengguna | pengambilan berjalan di peramban dan berhenti kalau tab ditutup; menunggu enam puluh tujuh halaman jauh lebih lama daripada tujuh |
 | Google Play | setiap halaman satu permintaan ke Play; panggilan berturut-turut lebih mudah ditolak, dan `nextToken` bisa berhenti sendiri sebelum batas tercapai |
 | Antarmuka dan uji | teks "berhenti di 1.000 ulasan", peringatan batas, dan `web/tests/reviews.test.ts` membaca atau mengunci angka yang sama, jadi angkanya ikut berubah; angka 1.000 yang ditulis tangan di tempat lain akan berbohong |
 
