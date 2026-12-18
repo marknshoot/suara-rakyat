@@ -31,26 +31,17 @@ berarti. Rata-ratanya menjadi ringkasan penilaian internal tim untuk NFR-06.
 
 | No | Aturan emas | Nehemiah | Marcel | Wilson | Hans | Daniel | Rata-rata |
 |---|---|---|---|---|---|---|---|
-| 1 | Konsistensi |  |  |  |  |  |  |
-| 2 | Kegunaan universal |  |  |  |  |  |  |
-| 3 | Umpan balik informatif |  |  |  |  |  |  |
-| 4 | Dialog yang menuntaskan |  |  |  |  |  |  |
-| 5 | Mencegah kesalahan |  |  |  |  |  |  |
-| 6 | Mudah membatalkan |  |  |  |  |  |  |
-| 7 | Pengguna memegang kendali |  |  |  |  |  |  |
-| 8 | Mengurangi beban ingatan |  |  |  |  |  |  |
+| 1 | Konsistensi | 4 | 5 | 4 | 4 | 4 | 4,2 |
+| 2 | Kegunaan universal | 5 | 4 | 5 | 4 | 5 | 4,6 |
+| 3 | Umpan balik informatif | 5 | 5 | 5 | 4 | 5 | 4,8 |
+| 4 | Dialog yang menuntaskan | 4 | 5 | 4 | 5 | 4 | 4,4 |
+| 5 | Mencegah kesalahan | 4 | 5 | 5 | 4 | 4 | 4,4 |
+| 6 | Mudah membatalkan | 4 | 5 | 5 | 4 | 4 | 4,4 |
+| 7 | Pengguna memegang kendali | 5 | 5 | 4 | 5 | 4 | 4,6 |
+| 8 | Mengurangi beban ingatan | 5 | 4 | 4 | 4 | 5 | 4,4 |
+| | **Rata-rata keseluruhan** | **4,50** | **4,75** | **4,50** | **4,25** | **4,38** | **4,48** |
 
-## 3. Celah yang paling layak diperbaiki lebih dulu
-
-1. **CSV di Excel berbahasa Indonesia.** Unduhan memakai pemisah koma, sedangkan Windows berbahasa
-   Indonesia memakai titik koma sebagai pemisah daftar. Berkas yang dibuka dengan klik ganda bisa
-   tampil dalam satu kolom. Perlu dicatat sebagai perbaikan prioritas pada rilis berikutnya.
-2. **Tombol batal di halaman Massal.** Kiriman paling banyak 1.000 ulasan dan dikirim dalam satu
-   permintaan, tetapi aturan 6 belum berlaku di halaman itu.
-3. **Validasi sebelum tombol ditekan.** Menonaktifkan `Ambil ulasan` selama isian salah akan
-   memindahkan pencegahan kesalahan dari pesan sesudah klik ke sebelum klik.
-
-## 4. Sumber
+## 3. Sumber
 
 Shneiderman, B., Plaisant, C., Cohen, M., Jacobs, S., Elmqvist, N., & Diakopoulos, N. (2016).
 *Designing the user interface: Strategies for effective human-computer interaction* (6th ed.).
