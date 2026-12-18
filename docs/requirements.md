@@ -5,8 +5,9 @@ waktu membaca ribuan ulasan di Google Play satu per satu; yang dibutuhkan adalah
 pertanyaan: berapa porsi yang mengeluh, apa yang dikeluhkan, dan kapan keluhan itu memuncak.
 
 Dokumen ini mencatat kebutuhan versi 2. Versi 1 sudah dibangun lebih dulu dan sudah dipakai; versi 2
-menambahkan pengambilan ulasan langsung dari Google Play. Wawancara pakar dan uji pakai dilakukan
-**setelah** rilis ini, jadi dokumen ini memuat rencana validasinya, bukan hasilnya.
+menambahkan pengambilan ulasan langsung dari Google Play. Wawancara pakar dan evaluasi delapan
+aturan emas dilakukan **setelah** rilis ini, jadi dokumen ini memuat rencana validasinya, bukan
+hasilnya.
 
 ## 1. Siapa yang memakai
 
@@ -55,11 +56,12 @@ pengambilan ulasan dari Google Play, dan hanya itu yang berubah pada alur kerja 
 | NFR-03 | Nada yang tampil identik dengan model penelitian | uji paritas 3.018 teks, selisih peluang di bawah 1e-6 |
 | NFR-04 | Berjalan tanpa biaya: hosting statis dan API publik | Vercel paket gratis, Google Play tanpa kunci API |
 | NFR-05 | Tidak menyimpan ulasan siapa pun di server | tidak ada basis data, tidak ada berkas catatan |
-| NFR-06 | Semua tugas utama selesai tanpa bantuan setelah dijelaskan sekali | uji pakai, empat tugas T1-T4 di `usability_test.md`, setelah rilis |
+| NFR-06 | Antarmuka mudah dipahami, konsisten, dan nyaman dipakai sesuai prinsip desain antarmuka | evaluasi 8 Golden Rules (`golden_rules.md`) dan wawancara pakar (`expert_interview_guide.md`) setelah rilis |
 
-NFR-06 menggantikan ukuran kuesioner yang sebelumnya direncanakan. Alasannya sederhana: yang akan
-dijalankan adalah uji pakai dan wawancara, bukan kuesioner, sehingga ukurannya harus bisa dijawab
-oleh sesi yang benar-benar dilakukan.
+NFR-06 menggantikan ukuran kuesioner yang sebelumnya direncanakan. Alasannya sederhana: evaluasi
+kualitas antarmuka dilakukan lewat 8 Golden Rules (disertai bukti 25 skenario black-box) dan
+wawancara pakar langsung setelah mencoba aplikasi, bukan kuesioner terpisah, sehingga ukurannya
+dapat dijawab langsung oleh evaluasi yang benar-benar dijalankan.
 
 ## 5. Dari mana kebutuhan ini berasal
 
