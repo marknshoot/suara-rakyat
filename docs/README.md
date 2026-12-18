@@ -1,6 +1,6 @@
 # Dokumen dan diagram
 
-Direktori ini menyimpan sembilan dokumen projek, delapan gambar, dan berkas indeks ini.
+Direktori ini menyimpan delapan dokumen projek, enam gambar, dan berkas indeks ini.
 
 ## Dokumen
 
@@ -13,7 +13,6 @@ Direktori ini menyimpan sembilan dokumen projek, delapan gambar, dan berkas inde
 | `evaluation.md` | Protokol evaluasi: metrik, pembagian data, bias dan temperature, bootstrap, tiga kelas reproduksibilitas, peta notebook, dan bukti di `reports/` |
 | `deploy.md` | Cara menyebarkan aplikasi ke Vercel dan asumsi yang harus tetap berlaku |
 | `expert_interview_guide.md` | Instrumen wawancara pakar: siapa yang diwawancarai, persiapan, dan daftar pertanyaan |
-| `usability_test.md` | Instrumen uji pakai untuk NFR-06: empat tugas T1 sampai T4, lembar pengamat, penilaian aturan emas oleh peserta, dan rekap |
 | `golden_rules.md` | Evaluasi antarmuka oleh tim pengembang dengan delapan aturan emas: penerapan, bukti skenario black-box, celah, dan lembar nilai tiap anggota |
 
 ## Diagram
@@ -24,20 +23,13 @@ bisa ditempel di laporan mana pun tanpa mengubah gaya. Setiap gambar tersedia se
 
 | Berkas | Isi |
 |---|---|
-| `diagrams/use_case.svg` dan `.png` | Siapa memakai apa: pengelola layanan dan Google Play, sepuluh use case, satu `include` dari mengambil ulasan ke membaca sentimen |
-| `diagrams/activity.svg` dan `.png` | Alur satu pencarian: isi, validasi, ambil satu halaman, keputusan batas 1.000, praproses, skor, tampilkan |
-| `diagrams/sequence.svg` dan `.png` | Urutan pesan antara pengelola, dasbor, pengambil halaman, Google Play, model, dan berkas model |
-| `diagrams/research_framework.svg` dan `.png` | Kerangka penelitian dari identifikasi masalah sampai simpulan, dengan lingkar balik kalau hasil evaluasi belum cukup |
-| `diagrams/preprocessing_flow.svg` dan `.png` | Sebelas langkah dari teks mentah sampai label |
+| `diagrams/use_case.svg` dan `.png` | Use case dashboard utama: pengelola layanan, enam use case utama, dan dua relasi `«include»` (`Ambil ulasan` dan `Analisis sentimen`) |
+| `diagrams/activity.svg` dan `.png` | Alur pemantauan satu aplikasi dalam dua swimlane (`Pengelola / Dashboard (Browser)` dan `Server (API /api/reviews)`): pilih aplikasi dan tanggal, ambil per halaman (150 ulasan), validasi, filter tanggal & sensor PII, prediksi Linear SVM, loop hingga batas 1.000, dan opsi unduh CSV |
+| `diagrams/sequence.svg` dan `.png` | Urutan interaksi antara pengelola, dashboard (browser), `API /api/reviews`, dan Google Play dengan blok `loop` (pengambilan per halaman) dan `opt` (unduh CSV) |
+| `diagrams/research_framework.svg` dan `.png` | Kerangka penelitian dari identifikasi masalah sampai simpulan, dengan lingkar balik pada evaluasi validation sebelum pemilihan model dan evaluasi test |
+| `diagrams/preprocessing_flow.svg` dan `.png` | Alur praproses teks, ekstraksi fitur paralel TF-IDF kata (1-2 gram) & karakter (2-5 gram), Linear SVM, serta bias shift & temperature scaling sampai label |
 | `diagrams/waterfall.svg` dan `.png` | Enam tahap Waterfall dan umpan balik dari pemeliharaan ke analisis kebutuhan |
-| `diagrams/class_server.svg` dan `.png` | Class diagram sisi server: tiga route API, modul `lib/` yang dipanggilnya, dan bentuk datanya (`AppInfo`, `Page`, `RawReview`, `Prediction`) |
-| `diagrams/class_browser.svg` dan `.png` | Class diagram sisi peramban: `LivePanel` dengan empat tampilan ulasan langsung, `live.ts`, serta `Analyzer` dan `BatchAnalyzer` |
 
-Kode Suara Rakyat ditulis sebagai fungsi per modul, bukan kelas. Karena itu kedua class diagram
-memakai stereotype: `«route»` untuk route API, `«utility»` untuk modul berisi fungsi, `«component»`
-untuk komponen React, dan `«type»` untuk bentuk data. Satu-satunya kelas sungguhan adalah
-`AppNotFound`, turunan `Error`. Setiap anggota dan panah sesuai dengan `export` dan `import` di
-`web/`. Supaya gambar tetap terbaca, beberapa ketergantungan kecil tidak digambar: `fmt.ts` dan
-`useWidth.ts` yang dipakai hampir semua komponen, `ChartTools.tsx`, pemakaian `wib.ts` oleh
-`LiveTrend` dan `LiveList`, pemakaian `cap.ts` dan `wib.ts` oleh `live.ts`, serta panggilan
-`Analyzer` ke `/api/predict` dan `BatchAnalyzer` ke `/api/predict-batch`.
+Kode `web/` ditulis dengan pendekatan modular/fungsional TypeScript dan React function components
+(bukan arsitektur OOP berbasis kelas), sehingga struktur modul dan kontrak API didokumentasikan
+langsung di `docs/design.md` tanpa class diagram terpisah.

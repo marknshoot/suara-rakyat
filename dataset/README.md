@@ -15,15 +15,4 @@ Berkas CSV mentah tidak ikut masuk repositori Git (diabaikan oleh `.gitignore`) 
 besar. Unduh keduanya dari tautan DOI di atas lalu taruh di folder ini sebelum menjalankan ulang
 `notebooks/experiments.ipynb`.
 
-## Hubungan dengan folder `annotation/`
-
-Baik `dataset/` maupun `annotation/` bersumber dari dataset IGAR v3 (Isnan dan Pardamean, 2025)
-yang sama:
-
-- `dataset/` menyimpan berkas CSV mentah lengkap langsung dari publikasi IGAR v3, dengan label
-  otomatis berbasis rating bintang/VADER.
-- `annotation/` berisi 300 ulasan yang diambil langsung dari split `test` MD5 milik
-  `dataset/Rating_labeled.csv` (100 negatif, 100 netral, 100 positif), dengan kolom bintang
-  disembunyikan pada `annotation/sheets/` untuk dianotasi ulang oleh manusia.
-
 Rincian audit data, pembersihan, dan pembagian split tercatat di `docs/data_audit.md`.

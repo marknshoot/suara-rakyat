@@ -135,7 +135,7 @@ Contohnya, diambil dari `notebooks/verification_diff.md`:
 |---|---|
 | EXACT | Jumlah baris mentah 617.722, duplikat 234.107, baris siap latih 361.287, split 288.775 / 36.285 / 36.227; fitur TF-IDF 254.358 kata + 89.612 karakter = 343.970; model yang dipakai di app (validation 0,6649, test 0,6678, akurasi 0,8273, F1 netral 0,2711, bias dan temperature); Naive Bayes 0,6510; matriks konfusi; selang bootstrap SVM; analisis cosine A, B, dan C untuk SVM dan Naive Bayes |
 | ENVIRONMENT-SENSITIVE | Keluarga Logistic Regression: test 0,6628 menjadi 0,6609 (selisih -0,0019), bias `[0,08; 1,19; 0]` menjadi `[-0,01; 1,11; 0]`, temperature 0,9572 menjadi 0,9672; selang selisih SVM dikurangi Logistic Regression 0,0013 - 0,0094 menjadi 0,0032 - 0,0110; cosine SVM versus Logistic Regression 0,9541 menjadi 0,9514; `coef_svm.f32` berbeda di digit terakhir (selisih terbesar 2,6e-06) dan `coef_logreg.f32` berbeda sampai 3,44; peluang Logistic Regression di `tests/parity_samples.json` bergeser sampai 0,257 |
-| FROZEN-ONLY | IndoBERTweet 0,6921, versi int8 0,6837, dan gabungan IndoBERTweet dengan SVM 0,6906, semuanya butuh artefak Colab; uji 60 kalimat buatan 0,75 sampai 0,8333, butuh `test_data/daily_language_test.csv` yang disiapkan tim; uji ulasan baru 2026 (12.298 baris, akurasi 0,862, macro-F1 0,6385), butuh internet dan `google-play-scraper`; kappa anotasi manusia, butuh lembar terisi di `annotation/results/` |
+| FROZEN-ONLY | IndoBERTweet 0,6921, versi int8 0,6837, dan gabungan IndoBERTweet dengan SVM 0,6906, semuanya butuh artefak Colab; uji 60 kalimat buatan 0,75 sampai 0,8333, butuh `test_data/daily_language_test.csv` yang disiapkan tim; uji ulasan baru 2026 (12.298 baris, akurasi 0,862, macro-F1 0,6385), butuh internet dan `google-play-scraper` |
 
 Aturan turunannya:
 
@@ -172,7 +172,7 @@ mesin tanpa Colab, tanpa internet, atau tanpa dataset tambahan.
 | 12 - External comparison and VADER (guarded) | Mereplikasi baseline makalah IGAR per aplikasi dan membandingkan label bintang dengan VADER (kappa 0,3338, kecocokan 0,5865) | `external_comparison.json` |
 | 13 - Cosine analysis | Kemiripan antar pusat kelas, tetangga terdekat di ruang TF-IDF, profil nada per aplikasi, dan kesepakatan antar model | `cosine.json`, `cosine_class.png`, `cosine_app.png` |
 | 14 - 2026 new-review run (guarded) | Mengambil ulasan 30 hari terakhir keenam aplikasi, membandingkan prediksi dengan bintang | `new_reviews.json` |
-| 15 - Human annotation sheets and kappa (guarded) | Menyusun lima lembar anotasi 300 ulasan test dan menghitung kappa antar anotator | `annotation_sheets/`, kappa di `annotation/` |
+| 15 - Human annotation sheets and kappa (guarded, tidak dijalankan) | Opsional/pekerjaan lanjutan: menyusun lembar anotasi dan menghitung kappa bila anotasi manual dilakukan (dilewati; tidak dipakai di laporan) | Dilewati |
 | Ship artifacts | Membandingkan hasil ekspor dengan `model/` dan `tests/parity_samples.json` yang dikirim | `export_diff.json`, `export_log.json` |
 
 Bagian 1 sampai 5 dan 7 sampai 10 harus selesai tanpa bahan tambahan; bagian 6, 11, 12, 14, dan 15

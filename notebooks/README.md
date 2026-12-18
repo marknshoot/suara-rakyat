@@ -32,7 +32,7 @@ di `dataset/`. Jalankan notebook dari akar repositori supaya semua path relatif 
 | 12 | pembanding luar dan VADER | `dataset/VADER_labeled.csv` |
 | 13 | analisis cosine | bagian 3 dan 4 |
 | 14 | ulasan baru 30 hari terakhir | internet |
-| 15 | lembar anotasi manusia dan kappa | `annotation/results/` berisi minimal dua lembar terisi |
+| 15 | lembar anotasi manusia dan kappa (opsional, dilewati) | tidak dijalankan (pekerjaan lanjutan) |
 
 Bagian yang berkasnya tidak ada akan berhenti dengan satu baris keterangan lalu lanjut ke bagian
 berikutnya. Bagian wajib akan berhenti dengan galat.

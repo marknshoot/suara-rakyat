@@ -17,7 +17,6 @@ dan `model/`.
 |---|---|
 | Sumber publikasi | IGAR v3 (Isnan dan Pardamean, 2025), https://doi.org/10.17632/7zryc6k76z.3 (CC BY 4.0) |
 | Berkas | `dataset/Rating_labeled.csv` (tidak ikut di repo) |
-| Turunan anotasi manusia | `annotation/` (300 ulasan yang disampel langsung dari split `test` berkas ini) |
 | Baris mentah | 617.722 |
 | Kolom | `Unnamed: 0`, `app`, `content`, `translation`, `score`, `at`, `appVersion`, `labelScoreBase` |
 | Tanggal paling awal | 11 Mei 2012, 17:18:48 |
@@ -186,9 +185,10 @@ Arti plafon 0,6701:
   Regression 0,6628, Naive Bayes 0,6510, dummy mayoritas 0,2467), dan macro-F1 0,6122 sebelum geser
   bias menunjukkan bahwa sebagian kenaikan skor berasal dari penyetelan ambang, bukan dari
   pemahaman teks yang lebih baik.
-- Perbaikan yang masuk akal adalah label yang lebih baik, bukan model yang lebih besar: ulasan
-  yang sama dinilai manusia lewat `annotation/`, lalu dibandingkan dengan label bintang memakai
-  kappa. Ini juga alasan uji 60 kalimat buatan ada: ia mengukur model pada teks yang labelnya tidak
+- Perbaikan yang masuk akal adalah label yang lebih baik, bukan model yang lebih besar: penilaian
+  ulang oleh beberapa anotator manusia (dengan perhitungan kappa antar-anotator) menjadi pekerjaan
+  lanjutan yang paling berdampak. Untuk saat ini, uji 60 kalimat buatan di
+  `test_data/daily_language_test.csv` digunakan untuk mengukur model pada teks yang labelnya tidak
   berasal dari bintang.
 - Kelas netral paling parah. Hampir seluruh baris netral (92,36%) punya teks yang lebih sering
   diberi bintang 1-2 atau 4-5; F1 netral di test hanya 0,2711, jadi prediksi netral harus dibaca
