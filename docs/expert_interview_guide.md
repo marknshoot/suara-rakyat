@@ -11,39 +11,30 @@ jangan hanya "pakar".
 
 ## 2. Sebelum wawancara
 
-1. Kirim tautan aplikasi dan satu halaman ringkasan metode (macro-F1 0,6678, akurasi 0,8273, batas
-   1.000 ulasan) paling lambat sehari sebelumnya.
+1. Kirim tautan aplikasi dan satu halaman ringkasan metode beserta hasil evaluasi data testing dan
+   pengujian latensi (macro-F1 0,6678, akurasi 0,8273, batas 1.000 ulasan) paling lambat sehari
+   sebelumnya.
 2. Siapkan dua aplikasi contoh dengan rentang tanggal yang ramai dan sepi, supaya narasumber melihat
    dua keadaan yang berbeda.
 3. Minta izin mencatat jawaban. Kalau tidak diizinkan, catat manual dan bacakan ulang ringkasannya.
 
-## 3. Empat blok pertanyaan
+## 3. Daftar pertanyaan
 
-### Blok A: masalah dan kegunaan (10 menit)
+### A. Evaluasi Website Suara Rakyat
 
-1. Dari pekerjaan Bapak atau Ibu, apakah keluhan warga memang menumpuk tanpa terbaca?
-2. Kalau ada alat seperti ini, siapa yang paling membutuhkannya dan untuk keputusan apa?
-3. Angka apa yang paling ingin dilihat lebih dulu: porsi nada, tren, atau isi keluhan?
+1. Setelah mencoba website Suara Rakyat, bagaimana penilaian Bapak/Ibu terhadap tampilan antarmuka,
+   kemudahan navigasi, serta kenyamanan dalam menggunakan website?
+2. Menurut Bapak/Ibu, apakah fitur dan penyajian hasil analisis sentimen pada website Suara Rakyat
+   sudah cukup informatif dan sesuai dengan kebutuhan pengguna?
+3. Menurut Bapak/Ibu, aspek apa saja yang masih perlu ditingkatkan dari website Suara Rakyat? Apakah
+   terdapat saran penambahan fitur untuk meningkatkan kualitas dan manfaat website?
 
-### Blok B: metode dan kepercayaan (15 menit)
+### B. Evaluasi Performa Model Analisis Sentimen
 
-4. Model dilatih pada ulasan 2012-2023 dan dipakai untuk ulasan hari ini. Seberapa besar kekhawatiran
-   Bapak atau Ibu terhadap pergeseran bahasa seperti itu?
-5. Macro-F1 0,6678 cukup rendah untuk kelas netral (F1 0,2711). Apakah angka itu masih berguna untuk
-   pemantauan, atau justru menyesatkan?
-6. Aplikasi menandai ulasan yang tidak dikenali model, bukan menebaknya. Apakah cara itu lebih
-   meyakinkan daripada memaksa memilih satu nada?
-
-### Blok C: tampilan dan alur (10 menit)
-
-7. Setelah mencoba dua aplikasi contoh, bagian mana yang paling cepat dipahami?
-8. Apakah batas 1.000 ulasan per pencarian wajar, atau perlu penjelasan tambahan di layar?
-9. Apakah penyamaran surel dan angka panjang sudah cukup, atau ada data lain yang perlu disembunyikan?
-
-### Blok D: saran (5 menit)
-
-10. Satu hal apa yang harus diperbaiki lebih dulu kalau versi berikutnya dikerjakan?
-11. Apakah alat ini lebih cocok dipakai harian, mingguan, atau hanya saat ada keluhan besar?
+4. Berdasarkan metrik evaluasi yang diperoleh dari pengujian pada data testing, bagaimana penilaian
+   Bapak/Ibu terhadap kemampuan model dalam mengklasifikasikan sentimen ulasan berbahasa Indonesia?
+5. Berdasarkan hasil pengujian latensi, apakah waktu yang dibutuhkan model untuk menghasilkan
+   analisis sentimen sudah cukup efisien dan sesuai dengan kebutuhan penggunaan website?
 
 ## 4. Lembar catatan
 
@@ -51,11 +42,15 @@ jangan hanya "pakar".
 |---|---|---|---|
 | 1 |  |  |  |
 | 2 |  |  |  |
+| 3 |  |  |  |
+| 4 |  |  |  |
+| 5 |  |  |  |
 
 ## 5. Mengolah jawaban menjadi tema
 
 1. Susun jawaban per nomor, bukan per narasumber, supaya perbandingan antar narasumber terlihat.
-2. Kelompokkan menjadi tema: kegunaan, kepercayaan pada model, alur, privasi, dan prioritas perbaikan.
+2. Kelompokkan menjadi tema: tampilan dan navigasi, fitur dan penyajian hasil, performa model pada
+   data testing, efisiensi latensi, dan prioritas perbaikan.
 3. Untuk tiap tema, tulis satu kalimat temuan dan satu kutipan pendek sebagai bukti.
 4. Temuan yang bertentangan antar narasumber dilaporkan apa adanya; jangan dirata-ratakan.
 5. Saran perbaikan diurutkan berdasarkan berapa banyak narasumber menyebut hal yang sama.

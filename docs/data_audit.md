@@ -15,7 +15,9 @@ dan `model/`.
 
 | Hal | Nilai |
 |---|---|
+| Sumber publikasi | IGAR v3 (Isnan dan Pardamean, 2025), https://doi.org/10.17632/7zryc6k76z.3 (CC BY 4.0) |
 | Berkas | `dataset/Rating_labeled.csv` (tidak ikut di repo) |
+| Turunan anotasi manusia | `annotation/` (300 ulasan yang disampel langsung dari split `test` berkas ini) |
 | Baris mentah | 617.722 |
 | Kolom | `Unnamed: 0`, `app`, `content`, `translation`, `score`, `at`, `appVersion`, `labelScoreBase` |
 | Tanggal paling awal | 11 Mei 2012, 17:18:48 |

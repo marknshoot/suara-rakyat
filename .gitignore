@@ -3,6 +3,7 @@ node_modules/
 
 dataset/*
 !dataset/.gitkeep
+!dataset/README.md
 /data/
 
 /_notes/

@@ -63,7 +63,8 @@ tests/          uji Python, berkas sampel paritas, dan skenario black box (tests
 notebooks/      notebook penelitian dan bukti jalannya
 reports/        angka dan gambar beku untuk laporan
 docs/           kebutuhan, audit data, rancangan, aturan teks, protokol evaluasi, diagram
-annotation/     lembar anotasi manusia
+dataset/        berkas mentah IGAR v3 (diunduh terpisah dari DOI publikasi)
+annotation/     lembar anotasi manusia atas 300 ulasan split test dari IGAR v3
 test_data/      enam puluh kalimat uji
 ```
 
@@ -88,5 +89,12 @@ kata pun dikenali model ditandai "tidak terbaca" dan tidak dipaksa mendapat nada
 
 ## Sumber data dan lisensi
 
-Dataset IGAR v3 (Isnan dan Pardamean, 2025), ulasan Google Play, lisensi CC BY 4.0. Data mentah tidak
-ikut repositori; lihat `dataset/` dan `docs/data_audit.md`.
+Baik data di `dataset/` maupun 300 ulasan di `annotation/` bersumber dari dataset yang sama:
+**IGAR v3: Indonesian Government App Review Dataset** (Isnan dan Pardamean, 2025,
+https://doi.org/10.17632/7zryc6k76z.3), ulasan Google Play, lisensi CC BY 4.0.
+
+- `dataset/`: tempat berkas CSV mentah langsung dari publikasi IGAR v3 (`Rating_labeled.csv` dan
+  `VADER_labeled.csv`, tidak ikut repositori; lihat `dataset/README.md` dan `docs/data_audit.md`).
+- `annotation/`: 300 ulasan yang disampel langsung dari split `test` `dataset/Rating_labeled.csv`
+  IGAR v3 (dengan kolom bintang disembunyikan di `sheets/` dan kunci aslinya di `key/key.csv`)
+  untuk anotasi ulang oleh manusia; lihat `annotation/README.md`.
